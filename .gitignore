@@ -1,0 +1,61 @@
+# Python environments, caches and builds
+.venv*/
+venv*/
+env*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Downloaded corpora and model artifacts
+/data/*
+!/data/.gitkeep
+*.flac
+*.wav
+*.mp3
+*.ogg
+*.opus
+*.m4a
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+checkpoints/
+
+# Generated artifacts
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.parquet
+*.arrow
+artifacts/
+wandb/
+runs/
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.*
+secrets/
+.aws/
+.netrc
+
+# Editors and macOS
+.idea/
+.vscode/
+*.swp
+.DS_Store
