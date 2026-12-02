@@ -11,24 +11,63 @@ Use uv with Python 3.12. The project pins the Python minor version and records i
 ```sh
 uv sync --locked
 uv run python --version
-uv run ruff check .
-uv run ruff format --check .
-uv run pytest --version
+uv run ruff check src tests
+uv run ruff format --check src tests
+uv run pytest
 ```
+
+The default test suite uses synthetic audio and test doubles for dataset loading and model inference. Run `uv run pytest -m integration` to compare the NumPy features with the official Transformers Whisper feature extractor. That check uses synthetic waveforms and requires no dataset or checkpoint download.
 
 ## Repository layout
 
 | Path | Purpose |
 |---|---|
-| `src/speech_selection/` | Importable research package |
+| `src/speech_selection/` | Audio decoding, Whisper features and transcription, metrics, and evaluation |
 | `configs/` | YAML experiment configurations |
 | `scripts/` | Experiment entry points |
 | `notebooks/` | Interactive exploration |
-| `tests/` | Tests for implemented functionality |
+| `tests/` | Offline unit tests and opt-in feature-extractor agreement tests |
 | `docs/` | Experimental design and research notes |
 | `data/` | Local dataset storage |
 | `results/` | Lightweight metrics, reports, and figures |
 
-## Status
+## Whisper preprocessing and evaluation
 
-The repository scaffold is ready for review. Dataset exploration, model benchmarking, and experiments are pending.
+`audio.py` decodes encoded recordings with SoundFile and implements the notebook's NumPy feature pipeline. A mono 16 kHz waveform is right-padded or truncated to 480,000 samples. Reflect padding centers the 25 ms periodic Hann windows, and a 10 ms hop gives 3,001 frames before the last is dropped. The real FFT gives 201 power bins per frame. The 80 Slaney-spaced triangular filters use a scale of `2 / (right - left)` to give each continuous triangle unit area, so wider filters do not gain weight solely from their bandwidth. The projection produces 80 × 3,000 Mel power values. Whisper floors power at `1e-10` before taking `log10`, clips the log values to within eight units of the peak, and applies `(x + 4) / 4`.
+
+`asr.py` uses the official feature extractor and `generate`, as in the notebook's baseline experiment. It defaults to CPU, beam width 5, a 200-token generation cap, no sampling, and no timestamps. Beam width 1 gives greedy decoding. Transcription accepts mono 16 kHz audio up to 30 seconds. The educational notebook retains the intermediate steps and outputs.
+
+`metrics.py` uses unit-cost Levenshtein distance over Whisper-normalized words. Corpus WER is total edits divided by total reference words. Corpus real-time factor (RTF) is total inference time divided by total audio duration. Inference timing includes feature extraction, generation, and token decoding. Audio byte decoding, asset loading, and scoring are outside that interval.
+
+The evaluator defaults to a streaming dev-clean subset of 20 recordings with shuffle seed 42 and buffer size 100. Reuse the same selected recordings across decoding runs. For future replication, record the dataset revision and selected IDs alongside the decoding configuration and hardware.
+
+```python
+from speech_selection.asr import WhisperASR
+from speech_selection.evaluation import (
+    compare_paired,
+    evaluate,
+    load_librispeech_validation_subset,
+    summarize_results,
+)
+
+samples = load_librispeech_validation_subset()
+asr = WhisperASR.from_pretrained(device="cpu")
+greedy = evaluate(samples, asr, num_beams=1)
+beam = evaluate(samples, asr, num_beams=5)
+print(summarize_results(beam))
+print(compare_paired(greedy, beam))
+```
+
+Running this example may fetch the dataset and model assets.
+
+## Preliminary validation results
+
+The notebook evaluated pretrained Whisper Tiny.en on 20 LibriSpeech dev-clean recordings from two speakers, with 317 normalized reference words.
+
+| Beam width | Word errors | WER | Inference time | RTF |
+|---:|---:|---:|---:|---:|
+| 1 | 17 | 5.36% | 2.90 s | 0.0291 |
+| 2 | 13 | 4.10% | 4.60 s | 0.0462 |
+| 5 | 11 | 3.47% | 5.91 s | 0.0594 |
+
+Compared with beam width 1, beam width 5 reduced word errors on three recordings. Seventeen were unchanged and zero worsened. Timing depends on hardware and software. These preliminary results compare decoding settings on a small validation subset. The data-selection and fine-tuning experiments are still pending.
