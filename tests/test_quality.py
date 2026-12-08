@@ -1,0 +1,194 @@
+import numpy as np
+import pandas as pd
+import pytest
+
+from speech_selection.augmentation import add_noise
+from speech_selection.quality import (
+    clipping_ratio,
+    compute_frame_powers,
+    compute_quality_scores,
+    estimate_snr,
+    speech_activity_ratio,
+)
+
+
+@pytest.mark.parametrize(
+    ("waveform", "frame", "hop", "expected"),
+    [
+        ([1, 2, 3, 4], 2, 1, [2.5, 6.5, 12.5]),
+        ([1, 2, 3, 4], 2, 2, [2.5, 12.5]),
+        ([1, 2, 3, 4, 99], 2, 2, [2.5, 12.5]),
+        ([1, 2, 3], 3, 4, [14 / 3]),
+    ],
+)
+def test_complete_frame_powers(waveform, frame, hop, expected):
+    np.testing.assert_array_equal(compute_frame_powers(waveform, frame, hop), expected)
+
+
+@pytest.mark.parametrize(
+    ("waveform", "frame", "hop"),
+    [
+        ([], 2, 1),
+        ([1], 2, 1),
+        (1, 1, 1),
+        ([[1, 2]], 2, 1),
+        ([0, np.nan], 2, 1),
+        ([0, np.inf], 2, 1),
+        ([1, 2], 0, 1),
+        ([1, 2], 2, -1),
+        ([1, 2], 2.0, 1),
+        ([1, 2], 2, True),
+    ],
+)
+def test_frame_validation(waveform, frame, hop):
+    with pytest.raises(ValueError):
+        compute_frame_powers(waveform, frame, hop)
+
+
+@pytest.mark.parametrize(
+    ("waveform", "percentile"),
+    [
+        (np.zeros(1600), 10),
+        (np.ones(1600), 10),
+        (np.full(1601, 0.1), 10),
+        (np.r_[np.zeros(800), np.ones(800)], 10),
+        (np.r_[np.ones(800), np.full(800, 2)], 100),
+    ],
+)
+def test_snr_undefined_powers(waveform, percentile):
+    assert np.isnan(estimate_snr(waveform, percentile))
+
+
+def test_snr_uses_total_waveform_power_including_unframed_tail():
+    waveform = np.r_[np.ones(400), 21]
+    assert estimate_snr(waveform) == pytest.approx(10 * np.log10(440 / 401))
+
+
+@pytest.mark.parametrize("target", [-5, 0, 10, 30])
+def test_snr_recovers_injected_levels_with_noise_only_frames(target):
+    signal = np.r_[np.zeros(8000), np.ones(8000)]
+    noise = np.tile([1, -1], 8000)
+    mixture = add_noise(signal, noise, target)
+    assert estimate_snr(mixture) == pytest.approx(target, abs=1e-10)
+    assert estimate_snr(mixture * 0.125) == pytest.approx(target, abs=1e-10)
+
+
+@pytest.mark.parametrize("percentile", [-1, 101, np.nan, np.inf])
+def test_percentile_validation(percentile):
+    for metric in (estimate_snr, speech_activity_ratio):
+        with pytest.raises(ValueError, match="percentile"):
+            metric(np.ones(400), noise_percentile=percentile)
+
+
+def test_clipping_counts_both_polarities_and_threshold_boundary():
+    samples = [-1, -0.99, -0.98, 0, 0.98, 0.99, 1]
+    assert clipping_ratio(samples) == 4 / 7
+    assert clipping_ratio(samples, threshold=1) == 2 / 7
+
+
+@pytest.mark.parametrize(
+    ("waveform", "threshold"),
+    [
+        ([], 1),
+        ([[1]], 1),
+        ([np.nan], 1),
+        ([np.inf], 1),
+        ([1], 0),
+        ([1], 1.1),
+        ([1], np.nan),
+    ],
+)
+def test_clipping_validation(waveform, threshold):
+    with pytest.raises(ValueError):
+        clipping_ratio(waveform, threshold)
+
+
+def test_activity_silence_constant_known_regions_and_strict_boundary():
+    assert speech_activity_ratio(np.zeros(1040)) == 0
+    assert speech_activity_ratio(np.ones(1040), threshold_multiplier=1) == 0
+    waveform = np.r_[np.ones(560), np.full(480, 3)]
+    assert speech_activity_ratio(waveform, noise_percentile=0) == 3 / 5
+    assert speech_activity_ratio(0.125 * waveform, noise_percentile=0) == 3 / 5
+
+
+@pytest.mark.parametrize("multiplier", [0, -1, np.nan, np.inf])
+def test_activity_multiplier_validation(multiplier):
+    with pytest.raises(ValueError, match="multiplier"):
+        speech_activity_ratio(np.ones(400), threshold_multiplier=multiplier)
+
+
+def test_composite_order_ties_penalty_and_input_unchanged():
+    original = pd.DataFrame(
+        {
+            "snr_db": [30, 30, 30, 20, np.nan],
+            "speech_activity": [0.9, 0.9, 0.5, 0.9, 0.9],
+            "clipping_ratio": [0, 0.05, 0, 0, 0],
+        },
+        index=list("ABCDE"),
+    )
+    before = original.copy(deep=True)
+    scored = compute_quality_scores(original)
+    pd.testing.assert_frame_equal(original, before)
+    np.testing.assert_allclose(scored.snr_rank, [2 / 3, 2 / 3, 2 / 3, 0, np.nan])
+    assert scored.quality_score.sort_values(ascending=False).index.tolist() == list(
+        "ACBDE"
+    )
+    assert scored.loc["A", "quality_score"] == pytest.approx(0.8 * 2 / 3 + 0.2 * 0.9)
+    assert scored.loc["A", "quality_score"] - scored.loc[
+        "B", "quality_score"
+    ] == pytest.approx(0.25)
+
+
+@pytest.mark.parametrize(
+    ("snr", "ranks"),
+    [
+        ([30, 30, 30], [0.5, 0.5, 0.5]),
+        ([1, np.nan, np.inf, -np.inf, 2], [0, np.nan, np.nan, np.nan, 1]),
+        ([np.inf, 42, -np.inf], [np.nan, 0.5, np.nan]),
+        ([np.nan, np.inf, -np.inf], [np.nan, np.nan, np.nan]),
+        ([], []),
+    ],
+)
+def test_composite_missing_ranks_and_degenerate_pools(snr, ranks):
+    df = pd.DataFrame(
+        {
+            "snr_db": snr,
+            "speech_activity": [0.5] * len(snr),
+            "clipping_ratio": [0] * len(snr),
+        }
+    )
+    scored = compute_quality_scores(df, snr_weight=0)
+    np.testing.assert_array_equal(scored.snr_rank, ranks)
+    np.testing.assert_array_equal(scored.quality_score.isna(), np.isnan(ranks))
+
+
+@pytest.mark.parametrize(
+    ("column", "value"),
+    [
+        ("speech_activity", -0.1),
+        ("speech_activity", np.nan),
+        ("clipping_ratio", 1.1),
+        ("clipping_ratio", np.inf),
+        ("snr_db", "wrong"),
+    ],
+)
+def test_composite_metric_validation(column, value):
+    values = {"snr_db": 42, "speech_activity": 0.5, "clipping_ratio": 0}
+    values[column] = value
+    with pytest.raises(ValueError):
+        compute_quality_scores(pd.DataFrame([values]))
+
+
+def test_composite_requires_columns_and_valid_weights():
+    with pytest.raises(ValueError, match="Missing"):
+        compute_quality_scores(pd.DataFrame())
+    frame = pd.DataFrame(
+        {"snr_db": [1], "speech_activity": [0.5], "clipping_ratio": [0]}
+    )
+    for kwargs in (
+        {"snr_weight": -1},
+        {"activity_weight": np.nan},
+        {"clipping_penalty": np.inf},
+    ):
+        with pytest.raises(ValueError):
+            compute_quality_scores(frame, **kwargs)

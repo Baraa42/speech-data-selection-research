@@ -71,3 +71,28 @@ The notebook evaluated pretrained Whisper Tiny.en on 20 LibriSpeech dev-clean re
 | 5 | 11 | 3.47% | 5.91 s | 0.0594 |
 
 Compared with beam width 1, beam width 5 reduced word errors on three recordings. Seventeen were unchanged and zero worsened. Timing depends on hardware and software. These preliminary results compare decoding settings on a small validation subset. The data-selection and fine-tuning experiments are still pending.
+
+## Preliminary audio quality experiments
+
+The notebook used 20 consecutive LibriSpeech train-clean-100 recordings, all from speaker 374. It injected white and pink noise at −5, 0, 5, 10, 20, 30, and 40 dB, then estimated SNR from 25 ms rectangular frames with a 10 ms hop. Bias is the mean estimate minus the injected SNR. Spearman correlation measures within-experiment ranking against the injected levels.
+
+| Noise type | Percentile | Bias (dB) | MAE (dB) | Spearman |
+|---|---:|---:|---:|---:|
+| White | 5 | 0.1157 | 0.6264 | 0.9898 |
+| White | 10 | −0.3442 | 0.7036 | 0.9898 |
+| Pink | 5 | 3.0969 | 3.4585 | 0.9898 |
+| Pink | 10 | 1.8526 | 2.8426 | 0.9895 |
+
+P10 is the provisional default. It reduced pink-noise error with a small increase in white-noise MAE.
+
+With both pure-noise waveforms normalized to unit power, the notebook recorded:
+
+| Metric | White | Pink |
+|---|---:|---:|
+| Mean frame power | 0.9988 | 1.0000 |
+| Frame power standard deviation | 0.0668 | 0.5412 |
+| P10 frame power | 0.9115 | 0.5551 |
+
+For stationary zero-mean Gaussian noise, the covariance of two squared samples is twice the square of their autocovariance. Summing these terms within a frame increases frame-power variance when samples are temporally correlated. In the pink-noise experiment the wider distribution had a lower P10. Underestimating noise power then increases the estimated speech power and biases SNR upward.
+
+These are preliminary, single-speaker results for two synthetic noise types. Injected SNR measures the added noise relative to the original recording, which can contain background noise of its own. Ranking across noise types and on natural recordings remains unvalidated. Speech activity is an energy proxy sensitive to background noise, and the clipping metric counts near-saturation samples. Composite weights are heuristic, and SNR rank dominated the composite on this sample.

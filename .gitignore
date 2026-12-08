@@ -32,6 +32,8 @@ dist/
 checkpoints/
 
 # Generated artifacts
+*.pkl
+*.pickle
 *.tar
 *.tar.gz
 *.tgz
