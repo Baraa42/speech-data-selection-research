@@ -1,10 +1,11 @@
 """Run and compare short-form LibriSpeech validation experiments."""
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from time import perf_counter
 from typing import TYPE_CHECKING, TypedDict
 
 from datasets import Audio, load_dataset
+from numpy.typing import NDArray
 
 from speech_selection.audio import decode_audio
 from speech_selection.metrics import (
@@ -81,6 +82,35 @@ def evaluate(
     max_new_tokens: int = 200,
 ) -> list[RecordingResult]:
     """Score each recording separately. Time feature extraction, generation, and decoding."""
+    return _evaluate(
+        samples,
+        lambda _encoded, waveform, rate: asr.transcribe(
+            waveform, rate, num_beams=num_beams, max_new_tokens=max_new_tokens
+        ),
+        normalize=asr.tokenizer.normalize,
+    )
+
+
+def evaluate_encoded(
+    samples: Iterable[LibriSpeechSample],
+    transcribe: Callable[[bytes], str],
+    *,
+    normalize: Callable[[str], str],
+) -> list[RecordingResult]:
+    """Score an encoded-audio backend with the same normalizer as the baseline."""
+    return _evaluate(
+        samples,
+        lambda encoded, _waveform, _rate: transcribe(encoded),
+        normalize=normalize,
+    )
+
+
+def _evaluate(
+    samples: Iterable[LibriSpeechSample],
+    transcribe: Callable[[bytes, NDArray, int], str],
+    *,
+    normalize: Callable[[str], str],
+) -> list[RecordingResult]:
     results: list[RecordingResult] = []
     for sample in samples:
         audio_bytes = sample["audio"]["bytes"]
@@ -89,12 +119,10 @@ def evaluate(
         waveform, sample_rate = decode_audio(audio_bytes)
 
         start = perf_counter()
-        prediction = asr.transcribe(
-            waveform, sample_rate, num_beams=num_beams, max_new_tokens=max_new_tokens
-        )
+        prediction = transcribe(audio_bytes, waveform, sample_rate)
         inference_time = perf_counter() - start
         errors, words = word_error_counts(
-            sample["text"], prediction, normalize=asr.tokenizer.normalize
+            sample["text"], prediction, normalize=normalize
         )
         results.append(
             {
