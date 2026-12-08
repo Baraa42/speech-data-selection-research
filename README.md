@@ -113,3 +113,21 @@ The historical benchmark compared ElevenLabs Scribe v3 and pretrained Whisper Ti
 The models differ in architecture, capacity, and deployment. The small sample limits how broadly the WER comparison applies. Scribe timing includes remote API and network overhead, so these timings cannot isolate model computational efficiency. Word log probabilities are available for inspection and lack confidence calibration. Scribe serves as an external reference benchmark, outside the fine-tuning experiments.
 
 To run the optional benchmark, install the SDK with `uv sync --locked --extra scribe`, set `ELEVENLABS_API_KEY` in your environment, and explicitly enable the notebook's Scribe cells. Live calls may incur charges.
+
+## Prepare the 20-hour candidate pool
+
+Run these commands from the repository root.
+
+```sh
+uv sync --locked
+uv run --locked python -m speech_selection.candidates
+```
+
+The first run caches the pinned [LibriSpeech train-clean-100 shards](https://huggingface.co/datasets/openslr/librispeech_asr/tree/71cacbfb7e2354c4226d01e70d77d5fca3d04ba1/clean/train.100) under `data/librispeech/train-clean-100/` (about 6.4 GB). Subsequent runs reuse the shards. If the Xet transfer stalls, retry with `HF_HUB_DISABLE_XET=1` to use HTTPS. Add `--offline` to require a complete local cache and rebuild without contacting the Hub.
+
+The pipeline checks the native audio and transcript, then draws a seed-42 speaker-stratified sample using eligible audio duration to set speaker budgets. A global pass fills unused budget with complete utterances. The final pool must be between 71,970 and 72,000 seconds.
+
+- `candidates.jsonl` stores the candidate IDs, chapter and speaker IDs, transcripts, durations, and Parquet references. Resolve each reference relative to the manifest directory using its shard path, zero-based row group, and zero-based row within that group.
+- `candidate_report.json` stores source, eligible, and candidate totals, exclusion counts, and the before-and-after speaker durations.
+
+See [the experimental design](docs/experimental_design.md#candidate-pool-preparation) for the allocation and eligibility rules.

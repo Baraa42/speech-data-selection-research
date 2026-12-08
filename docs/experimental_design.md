@@ -6,7 +6,7 @@ Under equal fine-tuning budgets, selecting higher-quality audio may reduce WER r
 
 ## Selection strategies
 
-The provisional design uses a shared LibriSpeech training pool of approximately 20 hours and approximately 2 hours of selected audio per fine-tuning run. All arms begin with pretrained Whisper Tiny.en (approximately 39 million parameters).
+The design uses one fixed 20-hour LibriSpeech training candidate pool for all arms. The fine-tuning budget of approximately 2 hours of selected audio per run remains provisional. All arms begin with pretrained Whisper Tiny.en (approximately 39 million parameters).
 
 | Arm | Strategy |
 |---|---|
@@ -16,6 +16,14 @@ The provisional design uses a shared LibriSpeech training pool of approximately 
 | E3 | Target 70% of selected audio duration from high-quality recordings and 30% from the remaining eligible recordings. Confirm the allocation rule after exploration. |
 
 Candidate quality signals are estimated signal-to-noise ratio, clipping ratio, and speech activity ratio. Pretrained ASR disagreement may be investigated separately as a difficulty signal.
+
+## Candidate pool preparation
+
+The source is the `clean/train.100` split of `openslr/librispeech_asr` at revision `71cacbfb7e2354c4226d01e70d77d5fca3d04ba1`. Decode the original audio bytes without resampling. Eligible utterances are mono at 16 kHz, 1–30 seconds inclusive, and have a nonblank transcript and a finite waveform with positive power. Keep the first eligible occurrence of each sample ID in shard order. Each excluded row contributes to its first failed criterion. Source durations count decoded audio at its native rate, and the report separately counts rows whose duration could not be measured.
+
+Let $E_s$ be eligible audio frames for speaker $s$, $E$ the total eligible frames, and $T$ the 72,000-second target in frames. Allocate speaker $s$ $\lfloor T E_s/E \rfloor$ frames. Traverse a seed-42 shuffle of each speaker's ID-sorted utterances and accept each complete utterance that fits the remaining speaker budget. Shuffle the skipped utterances with the same seeded generator and fill the remaining global budget without exceeding $T$. With at least 20 hours of eligible audio, any positive remainder after the global pass is shorter than the longest eligible utterance, because every skipped utterance exceeded the budget remaining when it was considered. The accepted total must fall within 71,970–72,000 seconds.
+
+The JSONL manifest records IDs, original transcripts, measured durations, and references to exact rows in cached Parquet shards. The audit report records per-speaker source, eligible, allocated, and candidate durations alongside aggregate durations and exclusion counts. Cache files and outputs live beneath the ignored `data/` directory.
 
 ## Experimental controls
 
@@ -27,11 +35,10 @@ Report corpus WER separately for clean and challenging held-out speech using a c
 
 ## Computational constraints
 
-Develop locally on Apple Silicon. Benchmark GPU training on Kaggle first, with a RunPod RTX 4090 as fallback and a proposed GPU spending limit of $20. Measure runtime and GPU consumption for each run. The candidate pool, subset duration, update budget, and seed count are provisional until dataset exploration and benchmarking.
+Develop locally on Apple Silicon. Benchmark GPU training on Kaggle first, with a RunPod RTX 4090 as fallback and a proposed GPU spending limit of $20. Measure runtime and GPU consumption for each run. The subset duration, update budget, and training seed count remain provisional until benchmarking.
 
 ## Open decisions and limitations
 
-- Specify the LibriSpeech splits, pool construction, eligibility checks, speaker coverage, and duration tolerance.
 - Define quality estimators, score normalization and aggregation, tie-breaking, and the boundary for the high-quality pool.
 - Choose evaluation splits, text normalization, decoding settings, and any noise sources and levels.
 - Inspect whether the scores can distinguish recordings in a relatively curated corpus. Acoustic metrics may also correlate with speakers, utterance length, or recording conditions, so compare subset composition when interpreting WER.
