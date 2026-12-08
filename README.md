@@ -96,3 +96,20 @@ With both pure-noise waveforms normalized to unit power, the notebook recorded:
 For stationary zero-mean Gaussian noise, the covariance of two squared samples is twice the square of their autocovariance. Summing these terms within a frame increases frame-power variance when samples are temporally correlated. In the pink-noise experiment the wider distribution had a lower P10. Underestimating noise power then increases the estimated speech power and biases SNR upward.
 
 These are preliminary, single-speaker results for two synthetic noise types. Injected SNR measures the added noise relative to the original recording, which can contain background noise of its own. Ranking across noise types and on natural recordings remains unvalidated. Speech activity is an energy proxy sensitive to background noise, and the clipping metric counts near-saturation samples. Composite weights are heuristic, and SNR rank dominated the composite on this sample.
+
+## Preliminary external ASR benchmark
+
+The historical benchmark compared ElevenLabs Scribe v3 and pretrained Whisper Tiny.en on the same 20 LibriSpeech dev-clean recordings from two speakers. Scribe received the original FLAC bytes with English selected and audio-event tagging and diarization disabled. Both systems used Whisper English normalization and corpus WER.
+
+| Metric | Whisper Tiny.en, beam 5 | Scribe v3 |
+|---|---:|---:|
+| Recordings | 20 | 20 |
+| Reference words | 317 | 317 |
+| Word errors | 11 | 1 |
+| Corpus WER | 3.47% | 0.32% |
+| Total inference time | 5.91 s | 15.93 s |
+| Corpus RTF | 0.0594 | 0.1601 |
+
+The models differ in architecture, capacity, and deployment. The small sample limits how broadly the WER comparison applies. Scribe timing includes remote API and network overhead, so these timings cannot isolate model computational efficiency. Word log probabilities are available for inspection and lack confidence calibration. Scribe serves as an external reference benchmark, outside the fine-tuning experiments.
+
+To run the optional benchmark, install the SDK with `uv sync --locked --extra scribe`, set `ELEVENLABS_API_KEY` in your environment, and explicitly enable the notebook's Scribe cells. Live calls may incur charges.
