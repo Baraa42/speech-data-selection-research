@@ -7,6 +7,7 @@ from speech_selection.quality import (
     clipping_ratio,
     compute_frame_powers,
     compute_quality_scores,
+    compute_recording_metrics,
     estimate_snr,
     speech_activity_ratio,
 )
@@ -51,7 +52,6 @@ def test_frame_validation(waveform, frame, hop):
         (np.zeros(1600), 10),
         (np.ones(1600), 10),
         (np.full(1601, 0.1), 10),
-        (np.r_[np.zeros(800), np.ones(800)], 10),
         (np.r_[np.ones(800), np.full(800, 2)], 100),
     ],
 )
@@ -192,3 +192,50 @@ def test_composite_requires_columns_and_valid_weights():
     ):
         with pytest.raises(ValueError):
             compute_quality_scores(frame, **kwargs)
+
+
+def test_digital_silence_is_excluded_only_from_noise_floor():
+    waveform = np.repeat([0, 0.25, 1], 3200)
+    powers = compute_frame_powers(waveform)
+    noise = np.percentile(powers[powers > 0], 10)
+    revised = compute_recording_metrics(waveform)
+    original = compute_recording_metrics(waveform, exclude_zero_frames=False)
+    assert np.isnan(original["snr_db"])
+    assert revised["snr_db"] == pytest.approx(
+        10 * np.log10((np.mean(waveform**2) - noise) / noise)
+    )
+    assert (
+        revised["speech_activity"] == np.count_nonzero(powers > 4 * noise) / powers.size
+    )
+    assert revised["speech_activity"] < original["speech_activity"]
+
+
+def test_recording_metrics_share_frames_and_noise_floor(monkeypatch):
+    from unittest.mock import Mock
+
+    from speech_selection import quality
+
+    frames = Mock(wraps=quality.compute_frame_powers)
+    percentile = Mock(wraps=np.percentile)
+    monkeypatch.setattr(quality, "compute_frame_powers", frames)
+    monkeypatch.setattr(quality.np, "percentile", percentile)
+    waveform = np.repeat([0.125, 0.25, 1], 3200)
+    combined = compute_recording_metrics(waveform)
+    frames.assert_called_once()
+    percentile.assert_called_once()
+    assert combined == compute_recording_metrics(waveform, exclude_zero_frames=False)
+    assert combined == {
+        "snr_db": estimate_snr(waveform),
+        "speech_activity": speech_activity_ratio(waveform),
+        "clipping_ratio": clipping_ratio(waveform),
+    }
+
+
+def test_overflowed_powers_and_no_positive_complete_frames_are_explicit():
+    huge = compute_recording_metrics(np.full(400, 1e200))
+    assert np.isnan(huge["snr_db"])
+    assert np.isnan(huge["speech_activity"])
+    assert huge["clipping_ratio"] == 1
+    silent_frames = compute_recording_metrics(np.r_[np.zeros(400), 0.5])
+    assert np.isnan(silent_frames["snr_db"])
+    assert silent_frames["speech_activity"] == 0

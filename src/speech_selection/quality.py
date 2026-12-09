@@ -1,10 +1,23 @@
 """Frame-energy proxies for recording quality."""
 
-from math import isfinite
+from math import isfinite, log10
+from typing import TypedDict
 
 import numpy as np
 import pandas as pd
 from numpy.typing import ArrayLike, NDArray
+
+FRAME_LENGTH = 400
+HOP_LENGTH = 160
+NOISE_PERCENTILE = 10
+ACTIVITY_MULTIPLIER = 4.0
+CLIPPING_THRESHOLD = 0.99
+
+
+class RecordingMetrics(TypedDict):
+    snr_db: float
+    speech_activity: float
+    clipping_ratio: float
 
 
 def _waveform_array(waveform: ArrayLike) -> NDArray[np.float64]:
@@ -20,7 +33,7 @@ def _validate_percentile(percentile: float) -> None:
 
 
 def compute_frame_powers(
-    waveform: ArrayLike, frame_length: int = 400, hop_length: int = 160
+    waveform: ArrayLike, frame_length: int = FRAME_LENGTH, hop_length: int = HOP_LENGTH
 ) -> NDArray[np.float64]:
     """Return mean squared amplitudes of all complete rectangular frames."""
     for name, length in (("frame_length", frame_length), ("hop_length", hop_length)):
@@ -36,41 +49,109 @@ def compute_frame_powers(
     frames = np.lib.stride_tricks.sliding_window_view(samples, frame_length)[
         ::hop_length
     ]
-    return np.mean(frames**2, axis=1)
+    with np.errstate(over="ignore", under="ignore"):
+        return np.mean(frames**2, axis=1)
 
 
-def estimate_snr(waveform: ArrayLike, noise_percentile: float = 10) -> float:
-    """Estimate SNR in dB using a low frame-power percentile as the noise floor."""
+def _noise_floor(
+    powers: NDArray[np.float64], percentile: float, exclude_zero_frames: bool
+) -> float:
+    if not np.isfinite(powers).all():
+        return np.nan
+    inputs = powers[powers > 0] if exclude_zero_frames else powers
+    return float(np.percentile(inputs, percentile)) if inputs.size else 0.0
+
+
+def _snr(samples: NDArray[np.float64], noise_power: float) -> float:
+    if not isfinite(noise_power) or noise_power <= 0 or np.all(samples == samples[0]):
+        return np.nan
+    with np.errstate(over="ignore", under="ignore"):
+        speech_power = float(np.mean(samples**2)) - noise_power
+    if not isfinite(speech_power) or speech_power <= 0:
+        return np.nan
+    ratio = speech_power / noise_power
+    if not isfinite(ratio) or ratio == 0:
+        return 10 * (log10(speech_power) - log10(noise_power))
+    return float(10 * np.log10(ratio))
+
+
+def _validate_multiplier(multiplier: float) -> None:
+    if not isfinite(multiplier) or multiplier <= 0:
+        raise ValueError("threshold_multiplier must be finite and positive")
+
+
+def _activity(
+    powers: NDArray[np.float64], noise_power: float, multiplier: float
+) -> float:
+    if not isfinite(noise_power):
+        return np.nan
+    return float(np.mean(powers > multiplier * noise_power))
+
+
+def _validate_threshold(threshold: float) -> None:
+    if not 0 < threshold <= 1:
+        raise ValueError("threshold must be in (0, 1]")
+
+
+def _clipping(samples: NDArray[np.float64], threshold: float) -> float:
+    return float(np.mean(np.abs(samples) >= threshold))
+
+
+def estimate_snr(
+    waveform: ArrayLike, noise_percentile: float = NOISE_PERCENTILE
+) -> float:
+    """Estimate SNR in dB using a percentile of strictly positive frame powers."""
     _validate_percentile(noise_percentile)
     samples = np.asarray(waveform, dtype=np.float64)
-    noise_power = np.percentile(compute_frame_powers(samples), noise_percentile)
-    speech_power = np.mean(samples**2) - noise_power
-    # Separate means can round differently even when every sample is identical.
-    if noise_power <= 0 or speech_power <= 0 or np.all(samples == samples[0]):
-        return np.nan
-    return float(10 * np.log10(speech_power / noise_power))
+    powers = compute_frame_powers(samples)
+    return _snr(samples, _noise_floor(powers, noise_percentile, True))
 
 
-def clipping_ratio(waveform: ArrayLike, threshold: float = 0.99) -> float:
+def clipping_ratio(waveform: ArrayLike, threshold: float = CLIPPING_THRESHOLD) -> float:
     """Count near-saturation samples in normalized PCM audio.
 
     Clipping followed by amplitude rescaling can escape this proxy.
     """
-    if not 0 < threshold <= 1:
-        raise ValueError("threshold must be in (0, 1]")
-    return float(np.mean(np.abs(_waveform_array(waveform)) >= threshold))
+    _validate_threshold(threshold)
+    return _clipping(_waveform_array(waveform), threshold)
 
 
 def speech_activity_ratio(
-    waveform: ArrayLike, noise_percentile: float = 10, threshold_multiplier: float = 4.0
+    waveform: ArrayLike,
+    noise_percentile: float = NOISE_PERCENTILE,
+    threshold_multiplier: float = ACTIVITY_MULTIPLIER,
 ) -> float:
-    """Return an energy-based activity proxy with limited noise discrimination."""
+    """Measure the share of all frames above a positive-frame noise threshold."""
     _validate_percentile(noise_percentile)
-    if not isfinite(threshold_multiplier) or threshold_multiplier <= 0:
-        raise ValueError("threshold_multiplier must be finite and positive")
+    _validate_multiplier(threshold_multiplier)
     powers = compute_frame_powers(waveform)
-    noise_power = np.percentile(powers, noise_percentile)
-    return float(np.mean(powers > threshold_multiplier * noise_power))
+    noise_power = _noise_floor(powers, noise_percentile, True)
+    return _activity(powers, noise_power, threshold_multiplier)
+
+
+def compute_recording_metrics(
+    waveform: ArrayLike,
+    noise_percentile: float = NOISE_PERCENTILE,
+    threshold_multiplier: float = ACTIVITY_MULTIPLIER,
+    clipping_threshold: float = CLIPPING_THRESHOLD,
+    *,
+    exclude_zero_frames: bool = True,
+) -> RecordingMetrics:
+    """Compute all three metrics with one frame-power and noise-floor calculation.
+
+    Set exclude_zero_frames=False only to reproduce the original estimators.
+    """
+    _validate_percentile(noise_percentile)
+    _validate_multiplier(threshold_multiplier)
+    _validate_threshold(clipping_threshold)
+    samples = np.asarray(waveform, dtype=np.float64)
+    powers = compute_frame_powers(samples)
+    noise_power = _noise_floor(powers, noise_percentile, exclude_zero_frames)
+    return {
+        "snr_db": _snr(samples, noise_power),
+        "speech_activity": _activity(powers, noise_power, threshold_multiplier),
+        "clipping_ratio": _clipping(samples, clipping_threshold),
+    }
 
 
 def compute_quality_scores(

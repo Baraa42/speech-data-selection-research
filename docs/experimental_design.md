@@ -25,6 +25,12 @@ Let $E_s$ be eligible audio frames for speaker $s$, $E$ the total eligible frame
 
 The JSONL manifest records IDs, original transcripts, measured durations, and references to exact rows in cached Parquet shards. The audit report records per-speaker source, eligible, allocated, and candidate durations alongside aggregate durations and exclusion counts. Cache files and outputs live beneath the ignored `data/` directory.
 
+## Candidate quality measurements
+
+Use 400-sample rectangular frames at a 160-sample hop. Compute the noise floor from the 10th percentile of strictly positive frame powers so exact digital silence cannot set the floor to zero when positive-power frames exist. The SNR proxy subtracts that floor from mean squared amplitude over the full waveform and uses the resulting speech-to-noise power ratio when both powers are positive. Constant waveforms have undefined SNR. Speech activity counts frames strictly above four times the estimated floor and divides by all complete frames, including zero-power frames. All-zero waveforms have zero activity.
+
+SNR and speech activity are energy-based proxies whose accuracy depends on the recording and background noise. Neither supplies ground-truth acoustic measurements. The clipping proxy counts samples at or above 0.99 in absolute amplitude. Enrichment records metric settings and the source manifest hash, retains undefined metrics as null, and leaves composite weights provisional.
+
 ## Experimental controls
 
 Use identical starting weights, optimizer update counts, effective batch sizes, learning rates, evaluation sets, and decoding settings across fine-tuning arms. Match selected audio duration within a small predeclared tolerance and log the realized duration and example count. Target three seeds per fine-tuning strategy and record selection and training seeds. Keep evaluation audio separate from the candidate pool.
