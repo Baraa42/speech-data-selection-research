@@ -156,11 +156,15 @@ def compute_recording_metrics(
 
 def compute_quality_scores(
     df: pd.DataFrame,
-    snr_weight: float = 0.8,
-    activity_weight: float = 0.2,
+    snr_weight: float = 0.7,
+    activity_weight: float = 0.3,
     clipping_penalty: float = 5.0,
 ) -> pd.DataFrame:
-    """Return a copy scored with provisional, nonnegative heuristic weights."""
+    """Rank the full candidate pool and return a copy with both ranks and the score.
+
+    Both ranks use the same rows with finite SNR, activity and clipping. A lone
+    eligible row receives midpoint ranks. Incomplete rows remain unscored.
+    """
     required = ("snr_db", "speech_activity", "clipping_ratio")
     if not isinstance(df, pd.DataFrame):
         raise TypeError("Expected a pandas DataFrame")
@@ -179,22 +183,28 @@ def compute_quality_scores(
     if any(pd.api.types.is_complex_dtype(dtype) for dtype in metrics.dtypes):
         raise ValueError("Quality metrics must be real numbers")
     metrics = metrics.astype("float64")
+    finite = np.isfinite(metrics)
     for name in ("speech_activity", "clipping_ratio"):
-        if not metrics[name].between(0, 1).all():
-            raise ValueError(f"{name} must be finite and in [0, 1]")
+        if not metrics.loc[finite[name], name].between(0, 1).all():
+            raise ValueError(f"Finite {name} must be in [0, 1]")
 
-    snr = metrics["snr_db"]
-    valid = np.isfinite(snr)
-    ranks = snr.where(valid).rank(method="average")
-    n_valid = valid.sum()
+    eligible = finite.all(axis=1)
+    ranks = (
+        metrics[["snr_db", "speech_activity"]].where(eligible).rank(method="average")
+    )
+    n_valid = int(eligible.sum())
     if n_valid == 1:
-        ranks = ranks.mask(valid, 0.5)
+        ranks = ranks.mask(eligible, 0.5)
     elif n_valid > 1:
         ranks = (ranks - 1) / (n_valid - 1)
 
     score = (
-        snr_weight * ranks
-        + activity_weight * metrics["speech_activity"]
-        - clipping_penalty * metrics["clipping_ratio"]
+        snr_weight * ranks["snr_db"]
+        + activity_weight * ranks["speech_activity"]
+        - clipping_penalty * metrics["clipping_ratio"].where(eligible)
     )
-    return df.assign(snr_rank=ranks, quality_score=score)
+    return df.assign(
+        snr_rank=ranks["snr_db"],
+        activity_rank=ranks["speech_activity"],
+        quality_score=score,
+    )

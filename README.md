@@ -95,7 +95,7 @@ With both pure-noise waveforms normalized to unit power, the notebook recorded:
 
 For stationary zero-mean Gaussian noise, the covariance of two squared samples is twice the square of their autocovariance. Summing these terms within a frame increases frame-power variance when samples are temporally correlated. In the pink-noise experiment the wider distribution had a lower P10. Underestimating noise power then increases the estimated speech power and biases SNR upward.
 
-These are preliminary, single-speaker results for two synthetic noise types. Injected SNR measures the added noise relative to the original recording, which can contain background noise of its own. Ranking across noise types and on natural recordings remains unvalidated. Speech activity is an energy proxy sensitive to background noise, and the clipping metric counts near-saturation samples. Composite weights are heuristic, and SNR rank dominated the composite on this sample.
+These are preliminary, single-speaker results for two synthetic noise types. Injected SNR measures the added noise relative to the original recording, which can contain background noise of its own. Ranking across noise types and on natural recordings remains unvalidated. Speech activity is an energy proxy sensitive to background noise, and the clipping metric counts near-saturation samples. SNR rank dominated the earlier composite on this sample.
 
 ## Preliminary external ASR benchmark
 
@@ -145,3 +145,9 @@ The command writes `candidate_quality.jsonl` and `candidate_quality_report.json`
 SNR and speech activity now estimate the noise floor from the 10th percentile of **strictly positive** frame powers. Activity still divides the number of frames above four times that floor by the total number of complete frames, including silence. Both metrics are energy-based proxies. The earlier synthetic-noise table reports historical results from the original estimator, which included zero-power frames in the percentile.
 
 On the fixed pool of 5,852 recordings from 251 speakers, the revision reduced undefined SNR estimates from 34 to zero. Of the previously finite estimates, 123 changed by more than `1e-8` dB. Original-versus-revised Spearman correlations were 0.994764 for SNR and 0.981063 for activity. Revised SNR and activity had a Spearman correlation of 0.520999. The clipping proxy was nonzero for 63 recordings.
+
+### Finalized composite quality score
+
+Call `compute_quality_scores()` on the full enriched candidate pool. It returns a copy with `snr_rank`, `activity_rank`, and `quality_score`. Both metrics use average ranks on the same recordings with finite SNR, activity, and clipping. Ranks are mapped with `(rank - 1) / (n - 1)`. A singleton receives 0.5 for both ranks, and incomplete rows keep missing ranks and scores. The raw enriched manifest stays separate.
+
+The score is `0.7 * snr_rank + 0.3 * activity_rank - 5.0 * clipping_ratio`. In the notebook's exploratory two-hour comparison, 70/30 covered 78 speakers and 132 chapters. The ten largest speaker contributions accounted for 29.5% of its audio, versus 36.5% with SNR alone. Its utterance-ID Jaccard overlap was 0.571 with SNR alone, 0.845 with 80/20, and 0.781 with 50/50. The 70/30 score retained a Spearman correlation of 0.960 with SNR while increasing the correlation with activity to 0.732, compared with 0.521 for SNR alone. These diagnostics informed the weighting before any fine-tuning evaluation.
