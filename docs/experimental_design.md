@@ -29,7 +29,13 @@ The JSONL manifest records IDs, original transcripts, measured durations, and re
 
 Use 400-sample rectangular frames at a 160-sample hop. Compute the noise floor from the 10th percentile of strictly positive frame powers so exact digital silence cannot set the floor to zero when positive-power frames exist. The SNR proxy subtracts that floor from mean squared amplitude over the full waveform and uses the resulting speech-to-noise power ratio when both powers are positive. Constant waveforms have undefined SNR. Speech activity counts frames strictly above four times the estimated floor and divides by all complete frames, including zero-power frames. All-zero waveforms have zero activity.
 
-SNR and speech activity are energy-based proxies whose accuracy depends on the recording and background noise. Neither supplies ground-truth acoustic measurements. The clipping proxy counts samples at or above 0.99 in absolute amplitude. Enrichment records metric settings and the source manifest hash, retains undefined metrics as null, and leaves composite weights provisional.
+SNR and speech activity are energy-based proxies whose accuracy depends on the recording and background noise. Neither supplies ground-truth acoustic measurements. The clipping proxy counts samples at or above 0.99 in absolute amplitude. Enrichment records metric settings and the source manifest hash, and retains undefined metrics as null.
+
+### Composite scoring
+
+Use $Q = 0.7 r_{\mathrm{SNR}} + 0.3 r_{\mathrm{activity}} - 5.0 c$, where $c$ is the raw clipping ratio. Rank both proxies across the full common pool of recordings with finite SNR, activity and clipping. Average tied ranks and map them to the unit interval with $(r-1)/(n-1)$. A singleton receives midpoint ranks. Incomplete recordings keep missing ranks and scores. Compute these ranks before any downstream selection so the reference pool is shared.
+
+The notebook compared exploratory sets of approximately two hours built from the same 5,852 recordings. Relative to SNR alone, 70/30 lowered the top-ten speakers' share of audio from 36.5% to 29.5%, with 78 speakers and 132 chapters versus 79 speakers and 129 chapters. Its largest single speaker accounted for 3.65% of audio versus 4.15% with SNR alone. The 70/30 utterance-ID Jaccard overlaps with SNR-only, 80/20, and 50/50 were 0.571, 0.845, and 0.781. Compared with 50/50, 70/30 retained a stronger rank correlation with SNR (0.960 versus 0.867). This trade-off between SNR emphasis, activity and speaker duration concentration motivated the weights. These are exploratory composition diagnostics, before fine-tuning and WER evaluation.
 
 ## Experimental controls
 
@@ -45,7 +51,7 @@ Develop locally on Apple Silicon. Benchmark GPU training on Kaggle first, with a
 
 ## Open decisions and limitations
 
-- Define quality estimators, score normalization and aggregation, tie-breaking, and the boundary for the high-quality pool.
+- Define downstream selection tie-breaking and the boundary for the high-quality pool.
 - Choose evaluation splits, text normalization, decoding settings, and any noise sources and levels.
 - Inspect whether the scores can distinguish recordings in a relatively curated corpus. Acoustic metrics may also correlate with speakers, utterance length, or recording conditions, so compare subset composition when interpreting WER.
 - Treat three seeds as a limited estimate of variability. Conclusions may be specific to this corpus, model size, and fine-tuning budget.

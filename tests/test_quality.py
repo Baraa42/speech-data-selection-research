@@ -130,10 +130,13 @@ def test_composite_order_ties_penalty_and_input_unchanged():
     scored = compute_quality_scores(original)
     pd.testing.assert_frame_equal(original, before)
     np.testing.assert_allclose(scored.snr_rank, [2 / 3, 2 / 3, 2 / 3, 0, np.nan])
+    np.testing.assert_allclose(scored.activity_rank, [2 / 3, 2 / 3, 0, 2 / 3, np.nan])
     assert scored.quality_score.sort_values(ascending=False).index.tolist() == list(
         "ACBDE"
     )
-    assert scored.loc["A", "quality_score"] == pytest.approx(0.8 * 2 / 3 + 0.2 * 0.9)
+    assert scored.loc["A", "quality_score"] == pytest.approx(2 / 3)
+    assert scored.loc["C", "quality_score"] == pytest.approx(0.7 * 2 / 3)
+    assert scored.loc["D", "quality_score"] == pytest.approx(0.3 * 2 / 3)
     assert scored.loc["A", "quality_score"] - scored.loc[
         "B", "quality_score"
     ] == pytest.approx(0.25)
@@ -159,16 +162,36 @@ def test_composite_missing_ranks_and_degenerate_pools(snr, ranks):
     )
     scored = compute_quality_scores(df, snr_weight=0)
     np.testing.assert_array_equal(scored.snr_rank, ranks)
+    np.testing.assert_array_equal(
+        scored.activity_rank, np.where(np.isnan(ranks), np.nan, 0.5)
+    )
     np.testing.assert_array_equal(scored.quality_score.isna(), np.isnan(ranks))
+
+
+def test_composite_uses_same_pool_for_both_ranks_with_missing_metrics():
+    df = pd.DataFrame(
+        {
+            "snr_db": [10, 20, np.nan, 100, -500],
+            "speech_activity": [0.8, 0.2, 1, np.inf, 0],
+            "clipping_ratio": [0, 0.2, 0, 0, None],
+        },
+        index=[1, 1, 2, 2, 3],
+    )
+    scored = compute_quality_scores(df)
+    assert scored.index.equals(df.index)
+    np.testing.assert_array_equal(scored.snr_rank, [0, 1, np.nan, np.nan, np.nan])
+    np.testing.assert_array_equal(scored.activity_rank, [1, 0, np.nan, np.nan, np.nan])
+    np.testing.assert_allclose(
+        scored.quality_score, [0.3, -0.3, np.nan, np.nan, np.nan]
+    )
 
 
 @pytest.mark.parametrize(
     ("column", "value"),
     [
         ("speech_activity", -0.1),
-        ("speech_activity", np.nan),
         ("clipping_ratio", 1.1),
-        ("clipping_ratio", np.inf),
+        ("clipping_ratio", -0.01),
         ("snr_db", "wrong"),
     ],
 )
