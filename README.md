@@ -151,3 +151,19 @@ On the fixed pool of 5,852 recordings from 251 speakers, the revision reduced un
 Call `compute_quality_scores()` on the full enriched candidate pool. It returns a copy with `snr_rank`, `activity_rank`, and `quality_score`. Both metrics use average ranks on the same recordings with finite SNR, activity, and clipping. Ranks are mapped with `(rank - 1) / (n - 1)`. A singleton receives 0.5 for both ranks, and incomplete rows keep missing ranks and scores. The raw enriched manifest stays separate.
 
 The score is `0.7 * snr_rank + 0.3 * activity_rank - 5.0 * clipping_ratio`. In the notebook's exploratory two-hour comparison, 70/30 covered 78 speakers and 132 chapters. The ten largest speaker contributions accounted for 29.5% of its audio, versus 36.5% with SNR alone. Its utterance-ID Jaccard overlap was 0.571 with SNR alone, 0.845 with 80/20, and 0.781 with 50/50. The 70/30 score retained a Spearman correlation of 0.960 with SNR while increasing the correlation with activity to 0.732, compared with 0.521 for SNR alone. These diagnostics informed the weighting before any fine-tuning evaluation.
+
+## Build duration-matched training subsets
+
+After enriching candidate quality, run from the repository root.
+
+```sh
+uv run --locked python -m speech_selection.selection --seed 42
+```
+
+The command computes ranks across the full candidate pool and uses one finite-score eligibility set for all arms. It selects whole utterances in integer audio frames and accepts 7,170–7,200 seconds per subset.
+
+- **E1** uses the notebook's pandas permutation of sample-ID-sorted candidates.
+- **E2** uses descending composite quality, breaking ties by ascending sample ID. It is seed-independent.
+- **E3** budgets 84 minutes for the highest-ranked recordings within E2, then fills the actual remaining budget from a seeded permutation of candidates outside all of E2. The roughly 70% audio overlap with E2 is intentional.
+
+The ignored `data/librispeech/train-clean-100/selection/` directory contains `E1.jsonl`, `E2.jsonl`, `E3.jsonl`, and `selection_report.json`. Audio references remain relative to the parent candidate cache directory. The report includes hashes, durations, speaker and chapter diversity, acoustic means, word counts, pairwise overlaps, and E3 component allocations. The raw candidate quality manifest stays intact.

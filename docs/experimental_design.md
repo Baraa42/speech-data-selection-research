@@ -6,14 +6,18 @@ Under equal fine-tuning budgets, selecting higher-quality audio may reduce WER r
 
 ## Selection strategies
 
-The design uses one fixed 20-hour LibriSpeech training candidate pool for all arms. The fine-tuning budget of approximately 2 hours of selected audio per run remains provisional. All arms begin with pretrained Whisper Tiny.en (approximately 39 million parameters).
+The design uses one fixed 20-hour LibriSpeech training candidate pool for all arms. Each training subset targets 7,200 seconds with a maximum shortfall of 30 seconds. All arms begin with pretrained Whisper Tiny.en (approximately 39 million parameters).
 
 | Arm | Strategy |
 |---|---|
 | E0 | Evaluate the pretrained model directly. |
-| E1 | Sample randomly from the eligible candidate pool. |
-| E2 | Select the highest-ranked eligible recordings. |
-| E3 | Target 70% of selected audio duration from high-quality recordings and 30% from the remaining eligible recordings. Confirm the allocation rule after exploration. |
+| E1 | Sort the common finite-score pool by sample ID, then take a pandas random permutation with seed 42. |
+| E2 | Order by descending composite quality, with ascending sample ID as the tie-break. |
+| E3 | Budget 84 minutes for the highest-ranked recordings within E2. Shuffle the common pool outside all of E2 with seed 42 and fill the actual remaining budget. |
+
+All three arms use a greedy whole-utterance pass in integer 16 kHz sample frames. Accept an utterance only if it fits the remaining budget and continue past utterances that do not fit. E3 compensates for any high-quality shortfall with its random budget. Its roughly 70% audio overlap with E2 is intentional and comes entirely from its high-quality component. At seed 42 they share 83.98 minutes, with utterance-ID Jaccard similarity of 0.534. Interpret E2 and E3 as related treatments sharing those recordings.
+
+The selection report records realized budgets, manifest hashes, pairwise ID Jaccard similarity, shared audio duration, and speaker and chapter concentration. Effective counts use $\exp(-\sum_i p_i \log p_i)$, where $p_i$ is each speaker's or chapter's share of selected audio. This is the equivalent number of equally represented groups. Transcript word counts split the original text on whitespace.
 
 Candidate quality signals are estimated signal-to-noise ratio, clipping ratio, and speech activity ratio. Pretrained ASR disagreement may be investigated separately as a difficulty signal.
 
@@ -47,11 +51,10 @@ Report corpus WER separately for clean and challenging held-out speech using a c
 
 ## Computational constraints
 
-Develop locally on Apple Silicon. Benchmark GPU training on Kaggle first, with a RunPod RTX 4090 as fallback and a proposed GPU spending limit of $20. Measure runtime and GPU consumption for each run. The subset duration, update budget, and training seed count remain provisional until benchmarking.
+Develop locally on Apple Silicon. Benchmark GPU training on Kaggle first, with a RunPod RTX 4090 as fallback and a proposed GPU spending limit of $20. Measure runtime and GPU consumption for each run. The optimizer update budget and training seed count remain provisional until benchmarking.
 
 ## Open decisions and limitations
 
-- Define downstream selection tie-breaking and the boundary for the high-quality pool.
 - Choose evaluation splits, text normalization, decoding settings, and any noise sources and levels.
 - Inspect whether the scores can distinguish recordings in a relatively curated corpus. Acoustic metrics may also correlate with speakers, utterance length, or recording conditions, so compare subset composition when interpreting WER.
 - Treat three seeds as a limited estimate of variability. Conclusions may be specific to this corpus, model size, and fine-tuning budget.
