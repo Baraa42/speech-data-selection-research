@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import asdict, dataclass
 from hashlib import sha256
+from math import isclose
 from pathlib import Path
 from random import Random
 from tempfile import NamedTemporaryFile
@@ -13,6 +14,7 @@ from typing import TypedDict
 
 import numpy as np
 from huggingface_hub import snapshot_download
+from numpy.typing import NDArray
 from pyarrow.parquet import ParquetFile
 from soundfile import LibsndfileError
 
@@ -31,6 +33,15 @@ class AudioReference(TypedDict):
     shard: str
     row_group: int
     row_in_group: int
+
+
+class CandidateRow(TypedDict):
+    sample_id: str
+    speaker_id: int
+    chapter_id: int
+    transcript: str
+    duration_seconds: float
+    audio_reference: AudioReference
 
 
 class SourceRow(TypedDict):
@@ -99,6 +110,101 @@ def read_source_rows(
                             },
                         )
                         row_index += 1
+
+
+def parse_candidate_manifest(content: bytes) -> list[CandidateRow]:
+    """Parse candidate JSON Lines while preserving original metadata."""
+    rows: list[CandidateRow] = []
+    seen: set[str] = set()
+    for number, line in enumerate(content.splitlines(), start=1):
+        try:
+            row = json.loads(line)
+        except (ValueError, UnicodeDecodeError) as error:
+            raise ValueError(f"Invalid candidate JSON on line {number}") from error
+        if (
+            not isinstance(row, dict)
+            or not CandidateRow.__required_keys__ <= row.keys()
+        ):
+            raise ValueError(f"Missing candidate metadata on line {number}")
+        sample_id = row["sample_id"]
+        if not isinstance(sample_id, str) or not sample_id.strip():
+            raise ValueError(f"Invalid sample ID on line {number}")
+        if sample_id in seen:
+            raise ValueError(f"Duplicate candidate ID {sample_id}")
+        seen.add(sample_id)
+        rows.append(row)
+    if not rows:
+        raise ValueError("Candidate manifest is empty")
+    return rows
+
+
+def iter_candidate_audio(
+    rows: Iterable[CandidateRow], cache_dir: Path
+) -> Iterator[tuple[str, NDArray[np.float32], int]]:
+    """Read each referenced shard and row group once, decoding selected audio only."""
+    root = cache_dir.resolve()
+    groups: dict[Path, dict[int, list[CandidateRow]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
+    for row in rows:
+        ref = row["audio_reference"]
+        if (
+            not isinstance(ref, dict)
+            or not AudioReference.__required_keys__ <= ref.keys()
+        ):
+            raise ValueError(f"Invalid audio reference for {row['sample_id']}")
+        shard, group, index = ref["shard"], ref["row_group"], ref["row_in_group"]
+        if (
+            not isinstance(shard, str)
+            or not shard
+            or Path(shard).is_absolute()
+            or type(group) is not int
+            or group < 0
+            or type(index) is not int
+            or index < 0
+        ):
+            raise ValueError(f"Invalid audio reference for {row['sample_id']}")
+        path = (root / shard).resolve()
+        if not path.is_relative_to(root):
+            raise ValueError(f"Shard reference leaves the cache for {row['sample_id']}")
+        groups[path][group].append(row)
+
+    for path, group_rows in sorted(groups.items()):
+        with ParquetFile(path) as parquet:
+            for group, records in sorted(group_rows.items()):
+                if group >= parquet.num_row_groups:
+                    raise ValueError(f"Invalid row group {group} in {path}")
+                table = parquet.read_row_group(group, columns=["id", "audio"])
+                ids, audio = table["id"], table["audio"]
+                for row in records:
+                    sample_id = row["sample_id"]
+                    index = row["audio_reference"]["row_in_group"]
+                    if index >= table.num_rows or ids[index].as_py() != sample_id:
+                        raise ValueError(
+                            f"Audio reference does not match candidate {sample_id}"
+                        )
+                    encoded = audio[index].as_py()
+                    if not encoded or not encoded.get("bytes"):
+                        raise ValueError(f"Missing audio bytes for {sample_id}")
+                    try:
+                        waveform, rate = decode_audio(encoded["bytes"])
+                    except LibsndfileError as error:
+                        raise ValueError(f"Unreadable audio for {sample_id}") from error
+                    if rate != SAMPLE_RATE or waveform.ndim != 1:
+                        raise ValueError(
+                            f"Expected mono {SAMPLE_RATE} Hz audio for {sample_id}"
+                        )
+                    duration = row["duration_seconds"]
+                    if (
+                        isinstance(duration, bool)
+                        or not isinstance(duration, (int, float))
+                        or not 1 <= duration <= 30
+                        or not isclose(
+                            duration, len(waveform) / rate, rel_tol=0, abs_tol=1e-9
+                        )
+                    ):
+                        raise ValueError(f"Duration mismatch for {sample_id}")
+                    yield sample_id, waveform, rate
 
 
 def scan_eligibility(
@@ -222,7 +328,7 @@ def sample_candidates(
     return sorted(selected, key=lambda item: item.sample_id)
 
 
-def _write_atomic(path: Path, content: bytes) -> None:
+def write_atomic(path: Path, content: bytes) -> None:
     with NamedTemporaryFile(dir=path.parent, delete=False) as work:
         temp_path = Path(work.name)
         try:
@@ -284,8 +390,8 @@ def prepare_candidate_pool(cache_dir: Path, *, offline: bool = False) -> dict:
             for speaker_id in sorted(source_seconds)
         ],
     }
-    _write_atomic(cache_dir / "candidates.jsonl", manifest)
-    _write_atomic(
+    write_atomic(cache_dir / "candidates.jsonl", manifest)
+    write_atomic(
         cache_dir / "candidate_report.json",
         (json.dumps(report, indent=2, sort_keys=True) + "\n").encode("utf-8"),
     )

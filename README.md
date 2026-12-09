@@ -131,3 +131,17 @@ The pipeline checks the native audio and transcript, then draws a seed-42 speake
 - `candidate_report.json` stores source, eligible, and candidate totals, exclusion counts, and the before-and-after speaker durations.
 
 See [the experimental design](docs/experimental_design.md#candidate-pool-preparation) for the allocation and eligibility rules.
+
+## Measure candidate audio quality
+
+With the candidate manifest and shards already cached, run the offline enrichment command from the repository root.
+
+```sh
+uv run --locked python -m speech_selection.candidate_quality
+```
+
+The command writes `candidate_quality.jsonl` and `candidate_quality_report.json` beside `candidates.jsonl` in the ignored data directory. It preserves the original manifest and row order. The report records both manifest hashes, the metric configuration, and counts and IDs for any nonfinite measurements. The enriched file represents those measurements as JSON `null`.
+
+SNR and speech activity now estimate the noise floor from the 10th percentile of **strictly positive** frame powers. Activity still divides the number of frames above four times that floor by the total number of complete frames, including silence. Both metrics are energy-based proxies. The earlier synthetic-noise table reports historical results from the original estimator, which included zero-power frames in the percentile.
+
+On the fixed pool of 5,852 recordings from 251 speakers, the revision reduced undefined SNR estimates from 34 to zero. Of the previously finite estimates, 123 changed by more than `1e-8` dB. Original-versus-revised Spearman correlations were 0.994764 for SNR and 0.981063 for activity. Revised SNR and activity had a Spearman correlation of 0.520999. The clipping proxy was nonzero for 63 recordings.
