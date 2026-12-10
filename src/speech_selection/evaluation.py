@@ -1,7 +1,7 @@
 """Run and compare short-form LibriSpeech validation experiments."""
 
 import json
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
@@ -29,6 +29,7 @@ from speech_selection.metrics import (
     word_error_breakdown,
     word_error_counts,
 )
+from speech_selection.runtime import synchronize
 from speech_selection.training_data import FEATURE_CONFIG, FEATURE_SHAPE, fingerprint
 
 if TYPE_CHECKING:
@@ -220,6 +221,29 @@ class EvaluationCache:
     fingerprint: str
 
 
+def iter_evaluation_features(
+    waveform: np.ndarray,
+    sample_rate: int,
+) -> Iterator[tuple[np.ndarray, np.ndarray]]:
+    """Extract complete consecutive chunks and their Whisper attention masks."""
+    if sample_rate != SAMPLE_RATE or waveform.ndim != 1 or not waveform.size:
+        raise ValueError(f"Expected nonempty mono {SAMPLE_RATE} Hz evaluation audio")
+    for start in range(0, len(waveform), CHUNK_SAMPLES):
+        chunk = waveform[start : start + CHUNK_SAMPLES]
+        features = whisper_log_mel(chunk, sample_rate)
+        if features.shape != FEATURE_SHAPE or not np.isfinite(features).all():
+            raise ValueError("Invalid evaluation features")
+        mask = np.zeros(FEATURE_SHAPE[1], dtype=np.uint8)
+        mask[: (len(chunk) + HOP_LENGTH - 1) // HOP_LENGTH] = 1
+        yield features, mask
+
+
+def join_segment_predictions(pieces: list[str]) -> str:
+    if len(pieces) == 1:
+        return pieces[0]
+    return " ".join(piece.strip() for piece in pieces if piece.strip())
+
+
 def prepare_evaluation_cache(
     split: str,
     cache_dir: Path,
@@ -267,26 +291,16 @@ def prepare_evaluation_cache(
                     if not payload:
                         raise ValueError(f"Missing evaluation audio for {sample_id}")
                     waveform, rate = decode_audio(payload)
-                    if rate != SAMPLE_RATE or waveform.ndim != 1 or not waveform.size:
-                        raise ValueError(
-                            f"Expected nonempty mono {SAMPLE_RATE} Hz for {sample_id}"
-                        )
                     count = 0
-                    for start in range(0, len(waveform), CHUNK_SAMPLES):
-                        chunk = waveform[start : start + CHUNK_SAMPLES]
-                        features = whisper_log_mel(chunk, rate)
-                        if (
-                            features.shape != FEATURE_SHAPE
-                            or not np.isfinite(features).all()
-                        ):
-                            raise ValueError(
-                                f"Invalid evaluation features for {sample_id}"
-                            )
-                        features.astype(np.float32, copy=False).tofile(mel)
-                        mask = np.zeros(FEATURE_SHAPE[1], dtype=np.uint8)
-                        mask[: (len(chunk) + HOP_LENGTH - 1) // HOP_LENGTH] = 1
-                        mask.tofile(masks)
-                        count += 1
+                    try:
+                        for features, mask in iter_evaluation_features(waveform, rate):
+                            features.astype(np.float32, copy=False).tofile(mel)
+                            mask.tofile(masks)
+                            count += 1
+                    except ValueError as error:
+                        raise ValueError(
+                            f"Invalid evaluation audio for {sample_id}: {error}"
+                        ) from error
                     recordings.append(
                         {
                             "id": sample_id,
@@ -399,9 +413,10 @@ def evaluate_model(
 ) -> dict:
     """Greedily decode, report truncation and score full recordings with corpus WER."""
     was_training = model.training
-    start_time = perf_counter()
     model.eval()
     try:
+        synchronize(device)
+        start_time = perf_counter()
         predictions = []
         truncated = []
         for start in range(0, len(cache.features), decoding.batch_size):
@@ -430,16 +445,13 @@ def evaluate_model(
                     clean_up_tokenization_spaces=False,
                 )
             )
+        synchronize(device)
+        generation_seconds = perf_counter() - start_time
         results = []
         offset = 0
         for row in cache.recordings:
             end = offset + row["segments"]
-            pieces = predictions[offset:end]
-            prediction = (
-                pieces[0]
-                if len(pieces) == 1
-                else " ".join(piece.strip() for piece in pieces if piece.strip())
-            )
+            prediction = join_segment_predictions(predictions[offset:end])
             s, d, i, n = word_error_breakdown(
                 row["reference"], prediction, normalize=tokenizer.normalize
             )
@@ -467,6 +479,7 @@ def evaluate_model(
             key: sum(row[key] for row in results)
             for key in ("substitutions", "deletions", "insertions")
         }
+        truncated_recordings = sum(row["truncated_segments"] > 0 for row in results)
         return {
             "wer": wer,
             "total_errors": errors,
@@ -476,10 +489,12 @@ def evaluate_model(
             "substitution_rate": breakdown["substitutions"] / words,
             "deletion_rate": breakdown["deletions"] / words,
             "insertion_rate": breakdown["insertions"] / words,
-            "n_truncated_recordings": sum(
-                row["truncated_segments"] > 0 for row in results
-            ),
+            "n_truncated_recordings": truncated_recordings,
             "n_truncated_segments": sum(truncated),
+            "n_segments": len(truncated),
+            "recording_truncation_rate": truncated_recordings / len(results),
+            "segment_truncation_rate": sum(truncated) / len(truncated),
+            "generation_seconds": generation_seconds,
             "elapsed_seconds": perf_counter() - start_time,
             "recordings": results,
         }

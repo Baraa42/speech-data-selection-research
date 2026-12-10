@@ -15,6 +15,7 @@ import torch
 from torch.utils.data import Dataset
 from transformers import get_linear_schedule_with_warmup
 
+from speech_selection.runtime import accelerator_memory, synchronize
 from speech_selection.training_data import make_training_loader
 
 
@@ -265,6 +266,7 @@ class Trainer:
         self.model.train()
         consecutive_skips = 0
         while self.totals["step"] < self.config.optimizer_steps:
+            synchronize(self.device)
             started = perf_counter()
             batches = [
                 self.batches.next() for _ in range(self.config.gradient_accumulation)
@@ -285,6 +287,7 @@ class Trainer:
             self.totals["clipped_updates"] += int(updated and metrics["clipped"])
             self.totals["samples"] += metrics["sample_presentations"]
             self.totals["tokens"] += metrics["target_tokens"]
+            synchronize(self.device)
             self.totals["training_seconds"] += perf_counter() - started
             consecutive_skips = 0 if updated else consecutive_skips + 1
 
@@ -294,18 +297,11 @@ class Trainer:
                 if sys.platform == "darwin"
                 else rss * 1024
             }
-            if self.device.type == "cuda":
-                memory["cuda_peak_allocated_bytes"] = torch.cuda.max_memory_allocated(
-                    self.device
-                )
-            elif self.device.type == "mps":
-                memory["mps_current_allocated_bytes"] = (
-                    torch.mps.current_allocated_memory()
-                )
             yield {
                 **metrics,
                 **self.totals,
                 **memory,
+                **accelerator_memory(self.device),
                 "clipping_frequency": self.totals["clipped_updates"]
                 / max(1, self.totals["step"]),
             }

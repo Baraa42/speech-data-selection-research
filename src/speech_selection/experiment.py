@@ -18,6 +18,7 @@ from speech_selection.evaluation import (
     evaluate_model,
     prepare_evaluation_cache,
 )
+from speech_selection.runtime import hardware_signature, synchronize
 from speech_selection.training import (
     Trainer,
     TrainingConfig,
@@ -148,6 +149,48 @@ def _bind_campaign_decoding(args: Namespace) -> None:
                     "Model revision or decoding differs from this campaign"
                 )
         else:
+            write_atomic(path, _json_bytes(spec))
+
+
+def _bind_training_campaign(root: Path, config: dict) -> None:
+    """Freeze common settings before the first optimizer update in any arm."""
+    fields = (
+        "model_revision",
+        "training",
+        "precision",
+        "hardware",
+        "selection_seed",
+        "development",
+        "eval_every",
+        "decoding",
+        "augmentation",
+        "versions",
+    )
+    spec = {name: config[name] for name in fields}
+    manifests = config["training_data"]["manifest_sha256"]
+    if set(manifests) != set(TRAIN_ARMS):
+        raise ValueError("Campaign requires the hashes of all three training manifests")
+    spec["manifest_sha256"] = manifests
+    path = root / "training_campaign.json"
+    with (root / ".training-campaign.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if path.exists():
+            previous = json.loads(path.read_bytes())
+            differences = sorted(
+                key
+                for key in spec.keys() | previous.keys()
+                if spec.get(key) != previous.get(key)
+            )
+            if differences:
+                raise ValueError(
+                    f"Training campaign differs in {', '.join(differences)}. "
+                    "Use the same settings or a separate --output-root for exploration."
+                )
+        else:
+            if any(any((root / arm).glob("seed-*/config.json")) for arm in TRAIN_ARMS):
+                raise ValueError(
+                    "Existing training runs lack a campaign contract. Use a new --output-root."
+                )
             write_atomic(path, _json_bytes(spec))
 
 
@@ -291,6 +334,8 @@ def _run_development(args: Namespace, run_dir: Path, device: torch.device) -> No
     if args.arm != "E0":
         dataset, provenance = _training_data(args, model, tokenizer)
         config["training_data"] = provenance
+        config["hardware"] = hardware_signature(device)
+        _bind_training_campaign(args.output_root, config)
     identity = fingerprint(config)
     config_path = run_dir / "config.json"
     if args.resume:
@@ -326,6 +371,7 @@ def _run_development(args: Namespace, run_dir: Path, device: torch.device) -> No
         _retain_checkpointed_logs(log_path, trainer.totals["attempt"])
     else:
         trainer.save(latest, fingerprint=identity)
+    synchronize(device)
     started = perf_counter()
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
@@ -354,7 +400,8 @@ def _run_development(args: Namespace, run_dir: Path, device: torch.device) -> No
                 print(
                     f"Step {step}: "
                     + ", ".join(
-                        f"{split} WER {value['wer']:.2%}"
+                        f"{split} WER {value['wer']:.2%}, "
+                        f"truncation {value['recording_truncation_rate']:.2%}"
                         for split, value in metrics.items()
                     )
                 )
