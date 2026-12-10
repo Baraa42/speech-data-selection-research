@@ -170,7 +170,7 @@ The ignored `data/librispeech/train-clean-100/selection/` directory contains `E1
 
 ## Whisper fine-tuning runs
 
-The [fine-tuning design](docs/finetuning_design.md) describes the fixed-manifest experiment. The CLI uses the hashed E1/E2/E3 manifests and writes a separate directory for each arm and training seed. Fine-tuning runs share a deduplicated training feature cache. The first evaluation builds both complete development feature caches. A shared output root enforces the same model revision and decoding settings across arms. Pass `--offline` once the required model and evaluation caches are available.
+The [fine-tuning design](docs/finetuning_design.md) describes the fixed-manifest experiment. The CLI uses the hashed E1/E2/E3 manifests and writes a separate directory for each arm and training seed. Fine-tuning runs share a deduplicated training feature cache. The first evaluation builds both complete development feature caches. A shared output root enforces the same model revision and decoding settings across arms. It also enforces common training settings, resolved precision, hardware, training manifest hashes, and development fingerprints across E1–E3. Pass `--offline` once the required model and evaluation caches are available.
 
 For an initial local smoke run in a separate output root, use:
 
@@ -189,3 +189,15 @@ uv run --locked python -m speech_selection.experiment --arm E1 --seed 42 --devic
 Run E0 with `--arm E0` for the pretrained development baseline. Repeat the frozen training configuration for E1/E2/E3 at seeds 42, 43 and 44. Resume an interrupted run by repeating the same command with `--resume`. It restores the latest completed checkpoint and replays updates after that checkpoint. After model selection is frozen, run `--test-only` for a completed arm and seed. This reads its final checkpoint and saved greedy decoding settings and writes a separate held-out report.
 
 Training logs go to `training.jsonl`. Development JSON files retain recording-level predictions, edit counts and token-cap flags. Periodic `model_*.pt` files contain model weights, while `latest.pt` contains resumable training state. Output directories and caches are Git-ignored.
+
+### Development-only decoder benchmark
+
+Run sustained decoder parity and throughput checks on local Apple Silicon with:
+
+```sh
+uv run --locked python -m speech_selection.decode_benchmark \
+  --device mps --recordings 100 --seed 42 --batch-size 8 \
+  --warmup-batches 2 --repeats 5 --report runs/decoder-benchmark/mps-dev-100.json
+```
+
+The first run caches only the pinned dev-clean and dev-other benchmark shards. Add `--offline` to reuse those shards and already-cached model files. The report compares exact underlying token sequences, normalized predictions, and corpus WER. Timings use accelerator synchronization, and MPS memory fields are current snapshots. Use a separate `--output-root` for a training throughput probe or hyperparameter sweep so its settings do not bind the controlled campaign.

@@ -70,6 +70,9 @@ def test_eval_aggregates_errors_restores_mode_and_detects_token_cap(monkeypatch)
     assert result["deletions"] == 1
     assert result["insertions"] == 1
     assert result["n_truncated_recordings"] == result["n_truncated_segments"] == 1
+    assert result["n_segments"] == 3
+    assert result["recording_truncation_rate"] == 1 / 2
+    assert result["segment_truncation_rate"] == 1 / 3
     assert [row["prediction"] for row in result["recordings"]] == [
         " red pink",
         "blue yellow purple white extra",

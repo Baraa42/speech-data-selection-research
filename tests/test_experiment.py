@@ -58,8 +58,14 @@ def test_cli_separates_heldout_and_resumes_without_duplicate_logs(
     dataset = [{"input_features": torch.ones(1, 4), "labels": torch.tensor([1, 2])}]
     monkeypatch.setattr(experiment, "_load_model", lambda *_: (ToyWhisper(), None))
     monkeypatch.setattr(
-        experiment, "_training_data", lambda *_: (dataset, {"test": "training"})
+        experiment,
+        "_training_data",
+        lambda *_: (
+            dataset,
+            {"manifest_sha256": {arm: arm for arm in experiment.TRAIN_ARMS}},
+        ),
     )
+    monkeypatch.setattr(experiment, "hardware_signature", lambda _: {"backend": "cpu"})
 
     def load(split, *_args, **_kw):
         cached.append(split)
@@ -69,7 +75,9 @@ def test_cli_separates_heldout_and_resumes_without_duplicate_logs(
         scored.append(decoding)
         if len(scored) == 2:
             raise RuntimeError("interrupted evaluation")
-        return {split: {"wer": 0.1} for split in caches}
+        return {
+            split: {"wer": 0.1, "recording_truncation_rate": 0.0} for split in caches
+        }
 
     monkeypatch.setattr(experiment, "prepare_evaluation_cache", load)
     monkeypatch.setattr(experiment, "_evaluate_splits", score)
@@ -121,3 +129,47 @@ def test_cli_separates_heldout_and_resumes_without_duplicate_logs(
     assert (run / "heldout.json").exists()
     with pytest.raises(FileExistsError):
         experiment.main([*opts, "--test-only"])
+
+
+@pytest.mark.parametrize(
+    ("field", "different", "message"),
+    [
+        ("training", {"learning_rate": 3e-5}, "training"),
+        ("precision", "fp16", "precision"),
+        ("hardware", {"backend": "cuda", "accelerator": "different"}, "hardware"),
+        (
+            "training_data",
+            {"manifest_sha256": {"E1": "1", "E2": "changed", "E3": "3"}},
+            "manifest_sha256",
+        ),
+        ("development", {"dev-clean": "changed", "dev-other": "b"}, "development"),
+    ],
+)
+def test_campaign_freezes_training_contract_and_allows_separate_roots(
+    tmp_path, field, different, message
+):
+    first = {
+        "arm": "E1",
+        "seed": 42,
+        "model_revision": "revision",
+        "training": {"learning_rate": 1e-5},
+        "precision": "bf16",
+        "hardware": {"backend": "cuda", "accelerator": "same"},
+        "selection_seed": 42,
+        "development": {"dev-clean": "a", "dev-other": "b"},
+        "eval_every": 50,
+        "decoding": {"batch_size": 8, "max_new_tokens": 128},
+        "augmentation": False,
+        "versions": {"torch": "test"},
+        "training_data": {"manifest_sha256": {"E1": "1", "E2": "2", "E3": "3"}},
+    }
+    experiment._bind_training_campaign(tmp_path, first)
+    contract = (tmp_path / "training_campaign.json").read_bytes()
+    next_arm = {**first, "arm": "E3", "seed": 44}
+    experiment._bind_training_campaign(tmp_path, next_arm)
+    with pytest.raises(ValueError, match=message):
+        experiment._bind_training_campaign(tmp_path, {**next_arm, field: different})
+    assert (tmp_path / "training_campaign.json").read_bytes() == contract
+    exploration = tmp_path / "different-root"
+    exploration.mkdir()
+    experiment._bind_training_campaign(exploration, {**next_arm, field: different})
