@@ -2,7 +2,7 @@
 
 Does quality-aware selection of speech recordings improve automatic speech recognition (ASR) under a fixed fine-tuning budget? If the choice of recordings matters, a small training subset could make better use of limited GPU time.
 
-The proposed study uses LibriSpeech and pretrained Whisper Tiny.en. It compares a pretrained baseline with fine-tuning on random, highest-quality, and mixed subsets drawn from a shared candidate pool. Word error rate (WER) on clean and challenging speech is the primary measure. See [the experimental design](docs/experimental_design.md) for hypotheses, controls, and open decisions.
+The proposed study uses LibriSpeech and pretrained Whisper Tiny.en. It compares a pretrained baseline with fine-tuning on random, highest-quality, and mixed subsets drawn from a shared candidate pool. Word error rate (WER) on clean and challenging speech is the primary measure. See the [experimental design](docs/experimental_design.md) for hypotheses and selection controls and the [fine-tuning design](docs/finetuning_design.md) for the training, validation, and GPU protocol.
 
 ## Setup
 
@@ -167,3 +167,25 @@ The command computes ranks across the full candidate pool and uses one finite-sc
 - **E3** budgets 84 minutes for the highest-ranked recordings within E2, then fills the actual remaining budget from a seeded permutation of candidates outside all of E2. The roughly 70% audio overlap with E2 is intentional.
 
 The ignored `data/librispeech/train-clean-100/selection/` directory contains `E1.jsonl`, `E2.jsonl`, `E3.jsonl`, and `selection_report.json`. Audio references remain relative to the parent candidate cache directory. The report includes hashes, durations, speaker and chapter diversity, acoustic means, word counts, pairwise overlaps, and E3 component allocations. The raw candidate quality manifest stays intact.
+
+## Whisper fine-tuning runs
+
+The [fine-tuning design](docs/finetuning_design.md) describes the fixed-manifest experiment. The CLI uses the hashed E1/E2/E3 manifests and writes a separate directory for each arm and training seed. Fine-tuning runs share a deduplicated training feature cache. The first evaluation builds both complete development feature caches. A shared output root enforces the same model revision and decoding settings across arms. Pass `--offline` once the required model and evaluation caches are available.
+
+For an initial local smoke run in a separate output root, use:
+
+```sh
+uv run --locked python -m speech_selection.experiment \
+  --arm E1 --seed 42 --device mps --optimizer-steps 2 --warmup-steps 0 \
+  --eval-every 2 --output-root runs/finetune-smoke
+```
+
+Even a short run evaluates the complete development splits at its final checkpoint. Use `--device cpu` on hosts without MPS. After benchmarking and freezing the shared configuration, start a controlled run on a CUDA host with:
+
+```sh
+uv run --locked python -m speech_selection.experiment --arm E1 --seed 42 --device cuda
+```
+
+Run E0 with `--arm E0` for the pretrained development baseline. Repeat the frozen training configuration for E1/E2/E3 at seeds 42, 43 and 44. Resume an interrupted run by repeating the same command with `--resume`. It restores the latest completed checkpoint and replays updates after that checkpoint. After model selection is frozen, run `--test-only` for a completed arm and seed. This reads its final checkpoint and saved greedy decoding settings and writes a separate held-out report.
+
+Training logs go to `training.jsonl`. Development JSON files retain recording-level predictions, edit counts and token-cap flags. Periodic `model_*.pt` files contain model weights, while `latest.pt` contains resumable training state. Output directories and caches are Git-ignored.

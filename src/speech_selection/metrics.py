@@ -74,3 +74,32 @@ def real_time_factor(inference_time: float, audio_duration: float) -> float:
     if not isfinite(inference_time) or inference_time < 0:
         raise ValueError("Inference time must be finite and nonnegative")
     return inference_time / audio_duration
+
+
+def word_error_breakdown(
+    reference: str,
+    hypothesis: str,
+    *,
+    normalize: Callable[[str], str] = normalize_english,
+) -> tuple[int, int, int, int]:
+    """Return substitutions, deletions, insertions and normalized reference words.
+
+    Equal-cost edits prefer substitution, then deletion, then insertion.
+    """
+    reference_words = normalize(reference).split()
+    hypothesis_words = normalize(hypothesis).split()
+    previous = [(0, 0, j) for j in range(len(hypothesis_words) + 1)]
+    for i, reference_word in enumerate(reference_words, start=1):
+        current = [(0, i, 0)]
+        for j, hypothesis_word in enumerate(hypothesis_words, start=1):
+            s, d, ins = previous[j - 1]
+            if reference_word == hypothesis_word:
+                current.append((s, d, ins))
+                continue
+            ds, dd, di = previous[j]
+            ls, ld, li = current[j - 1]
+            current.append(
+                min((s + 1, d, ins), (ds, dd + 1, di), (ls, ld, li + 1), key=sum)
+            )
+        previous = current
+    return *previous[-1], len(reference_words)
