@@ -6,7 +6,7 @@ Under equal fine-tuning budgets, selecting higher-quality audio may reduce WER r
 
 ## Selection strategies
 
-The design uses one fixed 20-hour LibriSpeech training candidate pool for all arms. Each training subset targets 7,200 seconds with a maximum shortfall of 30 seconds. All arms begin with pretrained Whisper Tiny.en (approximately 39 million parameters).
+The design uses one fixed 20-hour LibriSpeech training candidate pool for all arms. Each training subset targets 7,200 seconds with a maximum shortfall of 30 seconds. All arms begin with pretrained Whisper Tiny.en (37,760,256 parameters).
 
 | Arm | Strategy |
 |---|---|
@@ -43,18 +43,20 @@ The notebook compared exploratory sets of approximately two hours built from the
 
 ## Experimental controls
 
-Use identical starting weights, optimizer update counts, effective batch sizes, learning rates, evaluation sets, and decoding settings across fine-tuning arms. Match selected audio duration within a small predeclared tolerance and log the realized duration and example count. Target three seeds per fine-tuning strategy and record selection and training seeds. Keep evaluation audio separate from the candidate pool.
+The [fine-tuning design](finetuning_design.md) specifies the training loop, data portability, checkpoint policy, and run logging.
+
+Use identical starting weights, optimizer update counts, effective batch sizes, learning rates, evaluation sets, and decoding settings across fine-tuning arms. Match selected audio duration within a small predeclared tolerance and log the realized duration and example count. Use training seeds 42, 43, and 44 for each fixed training manifest. Record both selection and training seeds. Keep evaluation audio separate from the candidate pool.
 
 ## Evaluation
 
-Report corpus WER separately for clean and challenging held-out speech using a common transcript normalization and scoring procedure. WER is the sum of substitutions, deletions, and insertions divided by the number of reference words. Report per-run scores and summarize variability across seeds. If feasible, evaluate robustness by adding controlled acoustic noise to a shared set of held-out recordings and compare WER at fixed noise levels.
+Use LibriSpeech dev-clean and dev-other for validation and test-clean and test-other for final held-out evaluation. Report corpus WER separately for each split using a common transcript normalization and scoring procedure. WER is the sum of substitutions, deletions, and insertions divided by the number of reference words. Report per-run scores and summarize variability across seeds. If feasible, evaluate robustness by adding controlled acoustic noise to a shared set of held-out recordings and compare WER at fixed noise levels.
 
 ## Computational constraints
 
-Develop locally on Apple Silicon. Benchmark GPU training on Kaggle first, with a RunPod RTX 4090 as fallback and a proposed GPU spending limit of $20. Measure runtime and GPU consumption for each run. The optimizer update budget and training seed count remain provisional until benchmarking.
+Develop locally on Apple Silicon. Benchmark GPU training on Kaggle first, with a RunPod RTX 4090 as fallback and a proposed GPU spending limit of $20. Measure runtime and GPU consumption for each run. The initial optimizer update budget is 200, subject to benchmarking before the comparison.
 
 ## Open decisions and limitations
 
-- Choose evaluation splits, text normalization, decoding settings, and any noise sources and levels.
+- Freeze shared decoding settings and the secondary development checkpoint criterion before the comparison. Specify noise sources and levels if running the optional robustness evaluation.
 - Inspect whether the scores can distinguish recordings in a relatively curated corpus. Acoustic metrics may also correlate with speakers, utterance length, or recording conditions, so compare subset composition when interpreting WER.
 - Treat three seeds as a limited estimate of variability. Conclusions may be specific to this corpus, model size, and fine-tuning budget.
