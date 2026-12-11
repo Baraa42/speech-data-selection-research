@@ -1,0 +1,37 @@
+{
+  "model": "openai/whisper-tiny.en",
+  "model_revision": "87c7102498dcde7456f24cfd30239ca606ed9063",
+  "fine_tuning": "full_encoder_decoder",
+  "optimizer": "AdamW",
+  "schedule": "linear_warmup_decay",
+  "training": {
+    "learning_rate": 0.000001,
+    "max_grad_norm": 5.0,
+    "weight_decay": 0.01,
+    "micro_batch_size": 8,
+    "gradient_accumulation": 2,
+    "optimizer_steps": 200,
+    "warmup_steps": 20
+  },
+  "eval_every": 50,
+  "primary_checkpoint": 200,
+  "selection_seed": 42,
+  "training_seeds": [42, 43, 44],
+  "training_arms": ["E1", "E2", "E3"],
+  "device": "mps",
+  "precision": "fp32",
+  "decoding_method": "greedy",
+  "decoding": {"batch_size": 8, "max_new_tokens": 128},
+  "augmentation": false,
+  "cache_dir": "data/librispeech/train-clean-100",
+  "output_root": "runs/controlled-campaign",
+  "manifest_sha256": {
+    "E1": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+    "E2": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+    "E3": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+  },
+  "development": {
+    "dev-clean": "06651d43673c1246ce72a9a6d3ecd7481ee788675922bcf06ecf0759d36f45e4",
+    "dev-other": "796c5dd67d3274b2d1f6f80b8a559cbebae2d6a4c1ace4d3280297b145613403"
+  }
+}
