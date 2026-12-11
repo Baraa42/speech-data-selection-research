@@ -201,3 +201,13 @@ uv run --locked python -m speech_selection.decode_benchmark \
 ```
 
 The first run caches only the pinned dev-clean and dev-other benchmark shards. Add `--offline` to reuse those shards and already-cached model files. The report compares exact underlying token sequences, normalized predictions, and corpus WER. Timings use accelerator synchronization, and MPS memory fields are current snapshots. Use a separate `--output-root` for a training throughput probe or hyperparameter sweep so its settings do not bind the controlled campaign.
+
+### Frozen controlled campaign
+
+The [exploration report](docs/hyperparameter_analysis.md) records the local MPS sweep. The [frozen configuration](configs/controlled_campaign.json) uses H4's optimizer settings and evaluates every 50 updates. Run the development-only campaign from the repository root.
+
+```sh
+uv run --locked python -m speech_selection.campaign
+```
+
+Repeat the command to resume. The launcher uses prepared caches, recomputes E0, and validates existing results before skipping them. Run `uv run --locked python -m speech_selection.campaign_analysis` to produce the development summary and completeness report with step 200 as the primary checkpoint.

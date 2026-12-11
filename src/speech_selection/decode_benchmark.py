@@ -250,12 +250,14 @@ def benchmark_decoders(
     features,
     masks,
     *,
-    device: torch.device,
-    decoding: GreedyDecoding,
+    device: torch.device | None = None,
+    decoding: GreedyDecoding | None = None,
     repeats: int,
     warmup_batches: int,
 ) -> dict:
     """Warm up each backend, then time alternating full-sample passes."""
+    device = _device("auto") if device is None else device
+    decoding = GreedyDecoding() if decoding is None else decoding
     was_training = model.training
     model.eval()
     try:

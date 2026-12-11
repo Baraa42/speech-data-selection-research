@@ -43,7 +43,7 @@ The notebook compared exploratory sets of approximately two hours built from the
 
 ## Experimental controls
 
-The [fine-tuning design](finetuning_design.md) specifies the training loop, data portability, checkpoint policy, and run logging.
+The [fine-tuning design](finetuning_design.md) specifies the training loop, checkpoint policy, and run logging. The [controlled configuration](../configs/controlled_campaign.json) freezes the settings chosen after [MPS hyperparameter exploration](hyperparameter_analysis.md).
 
 Use identical starting weights, optimizer update counts, effective batch sizes, learning rates, evaluation sets, and decoding settings across fine-tuning arms. Match selected audio duration within a small predeclared tolerance and log the realized duration and example count. Use training seeds 42, 43, and 44 for each fixed training manifest. Record both selection and training seeds. Keep evaluation audio separate from the candidate pool.
 
@@ -53,7 +53,7 @@ Use LibriSpeech dev-clean and dev-other for validation and test-clean and test-o
 
 ## Computational constraints
 
-Develop locally on Apple Silicon. Benchmark GPU training on Kaggle first, with a RunPod RTX 4090 as fallback and a proposed GPU spending limit of $20. Measure runtime and GPU consumption for each run. The initial optimizer update budget is 200, subject to benchmarking before the comparison.
+Run the fixed 200-update campaign locally on Apple Silicon using MPS in FP32. Measure runtime, throughput, and memory for each run. Kaggle and RunPod remain fallback options for a separate campaign.
 
 ## Open decisions and limitations
 
