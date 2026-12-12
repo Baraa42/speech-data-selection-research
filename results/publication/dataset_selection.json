@@ -1,0 +1,178 @@
+{
+  "candidate": {
+    "candidate_duration_seconds": 71999.876125,
+    "candidate_speakers": 251,
+    "candidate_utterances": 5852,
+    "dataset": "openslr/librispeech_asr",
+    "eligible_duration_seconds": 362127.16675,
+    "eligible_utterances": 28539,
+    "exclusion_counts": {},
+    "manifest_sha256": "d6469d2f1c96bbd621b5ad5c70cba650e2146eb5d80f7f1ed8ac30a24c0d3b91",
+    "revision": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1",
+    "seed": 42,
+    "source_duration_seconds": 362127.16675,
+    "source_rows_without_known_duration": 0,
+    "source_utterances": 28539,
+    "split": "train.100",
+    "target_seconds": 72000.0,
+    "tolerance_seconds": 30.0
+  },
+  "quality": {
+    "metric_config": {
+      "activity_denominator": "all_complete_frames",
+      "activity_threshold_multiplier": 4.0,
+      "clipping_threshold": 0.99,
+      "exclude_zero_power_frames_from_noise_floor": true,
+      "frame_length_samples": 400,
+      "hop_length_samples": 160,
+      "noise_percentile": 10,
+      "sample_rate_hz": 16000
+    },
+    "nonfinite_counts": {
+      "clipping_ratio": 0,
+      "snr_db": 0,
+      "speech_activity": 0
+    },
+    "quality_manifest_sha256": "e0fc484d6fae263a154f64d9d59450132a7efa44f20707300fc08e8056258851",
+    "recordings": 5852,
+    "source_manifest_sha256": "d6469d2f1c96bbd621b5ad5c70cba650e2146eb5d80f7f1ed8ac30a24c0d3b91",
+    "speakers": 251
+  },
+  "selection": {
+    "e3_components": {
+      "high_quality": {
+        "duration_seconds": 5038.6400625,
+        "effective_chapters": 79.48690740374789,
+        "effective_speakers": 52.53272466695193,
+        "frames": 80618241,
+        "hours": 1.3996222395833333,
+        "mean_activity": 0.866762400963355,
+        "mean_clipping": 2.4223070830257255e-07,
+        "mean_duration": 12.820967080152672,
+        "mean_quality": 0.9386309488956529,
+        "mean_snr": 55.8021154260611,
+        "recordings": 393,
+        "top_10_speaker_share": 0.3451278600831789,
+        "top_speaker_share": 0.0465959062540201,
+        "total_words": 13607,
+        "unique_chapters": 108,
+        "unique_speakers": 70
+      },
+      "random": {
+        "duration_seconds": 2161.345,
+        "effective_chapters": 123.8769616015715,
+        "effective_speakers": 109.5704110214413,
+        "frames": 34581520,
+        "hours": 0.6003736111111111,
+        "mean_activity": 0.7668524093884234,
+        "mean_clipping": 4.567461404951128e-08,
+        "mean_duration": 12.142387640449437,
+        "mean_quality": 0.46155661680272797,
+        "mean_snr": 30.546710703282606,
+        "recordings": 178,
+        "top_10_speaker_share": 0.16907527488670251,
+        "top_speaker_share": 0.021019318988870356,
+        "total_words": 5873,
+        "unique_chapters": 140,
+        "unique_speakers": 125
+      }
+    },
+    "eligible_recordings": 5852,
+    "excluded_nonfinite_score": 0,
+    "manifest_sha256": {
+      "E1.jsonl": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+      "E2.jsonl": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+      "E3.jsonl": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+    },
+    "overlap": {
+      "E1/E2": {
+        "jaccard": 0.04837209302325581,
+        "shared_frames": 10733280,
+        "shared_minutes": 11.1805,
+        "shared_recordings": 52,
+        "shared_seconds": 670.83
+      },
+      "E1/E3": {
+        "jaccard": 0.04395604395604396,
+        "shared_frames": 9565601,
+        "shared_minutes": 9.964167708333333,
+        "shared_recordings": 48,
+        "shared_seconds": 597.8500625
+      },
+      "E2/E3": {
+        "jaccard": 0.5339673913043478,
+        "shared_frames": 80618241,
+        "shared_minutes": 83.977334375,
+        "shared_recordings": 393,
+        "shared_seconds": 5038.6400625
+      }
+    },
+    "parameters": {
+      "e1_seed": 42,
+      "e3_high_quality_target_frames": 80640000,
+      "e3_random_target_frames": 34581759,
+      "e3_seed": 42,
+      "sample_rate_hz": 16000,
+      "target_frames": 115200000,
+      "tolerance_frames": 480000
+    },
+    "source_manifest_sha256": "e0fc484d6fae263a154f64d9d59450132a7efa44f20707300fc08e8056258851",
+    "source_recordings": 5852,
+    "subsets": {
+      "E1": {
+        "duration_seconds": 7199.0903125,
+        "effective_chapters": 301.44549605171545,
+        "effective_speakers": 201.54636959622286,
+        "frames": 115185445,
+        "hours": 1.999747309027778,
+        "mean_activity": 0.7789392642474274,
+        "mean_clipping": 2.033287510414063e-07,
+        "mean_duration": 12.652179811072058,
+        "mean_quality": 0.504116405490385,
+        "mean_snr": 32.47090502219664,
+        "recordings": 569,
+        "top_10_speaker_share": 0.09772555030715904,
+        "top_speaker_share": 0.011786211356825508,
+        "total_words": 19845,
+        "unique_chapters": 355,
+        "unique_speakers": 231
+      },
+      "E2": {
+        "duration_seconds": 7199.530125,
+        "effective_chapters": 98.4461639944464,
+        "effective_speakers": 58.41943840366732,
+        "frames": 115192482,
+        "hours": 1.9998694791666667,
+        "mean_activity": 0.8626833797041717,
+        "mean_clipping": 2.8669101334073055e-07,
+        "mean_duration": 12.90238373655914,
+        "mean_quality": 0.9201183389822032,
+        "mean_snr": 53.20517594606,
+        "recordings": 558,
+        "top_10_speaker_share": 0.29539286253073355,
+        "top_speaker_share": 0.036514188486710446,
+        "total_words": 19612,
+        "unique_chapters": 132,
+        "unique_speakers": 78
+      },
+      "E3": {
+        "duration_seconds": 7199.9850625,
+        "effective_chapters": 157.5000250505079,
+        "effective_speakers": 106.10354191753117,
+        "frames": 115199761,
+        "hours": 1.9999958506944444,
+        "mean_activity": 0.8356170795967388,
+        "mean_clipping": 1.8095753005906134e-07,
+        "mean_duration": 12.60943093257443,
+        "mean_quality": 0.7899107543027623,
+        "mean_snr": 47.929152132445395,
+        "recordings": 571,
+        "top_10_speaker_share": 0.2426338453948702,
+        "top_speaker_share": 0.032608400984443016,
+        "total_words": 19480,
+        "unique_chapters": 235,
+        "unique_speakers": 169
+      }
+    }
+  }
+}

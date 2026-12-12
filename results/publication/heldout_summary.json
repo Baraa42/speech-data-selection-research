@@ -1,0 +1,934 @@
+{
+  "arms": {
+    "E1": {
+      "combined": {
+        "mean_wer": 0.09794886805339176,
+        "n_seeds": 3,
+        "relative_wer_improvement_percent": 0.6639216061795691,
+        "sample_std_wer": 0.0001281944049729248
+      },
+      "test-clean": {
+        "mean_wer": 0.058259628742590254,
+        "n_seeds": 3,
+        "relative_wer_improvement_percent": -3.8082437275985628,
+        "sample_std_wer": 0.00010386351381911213
+      },
+      "test-other": {
+        "mean_wer": 0.13774693342410146,
+        "n_seeds": 3,
+        "relative_wer_improvement_percent": 2.4463193607428195,
+        "sample_std_wer": 0.0001528479211953988
+      }
+    },
+    "E2": {
+      "combined": {
+        "mean_wer": 0.09646016863533788,
+        "n_seeds": 3,
+        "relative_wer_improvement_percent": 2.1737048740783367,
+        "sample_std_wer": 4.326899220043512e-05
+      },
+      "test-clean": {
+        "mean_wer": 0.058045901144699874,
+        "n_seeds": 3,
+        "relative_wer_improvement_percent": -3.4274193548387113,
+        "sample_std_wer": 0.00010499866790182289
+      },
+      "test-other": {
+        "mean_wer": 0.13497976627207744,
+        "n_seeds": 3,
+        "relative_wer_improvement_percent": 4.4060533011919185,
+        "sample_std_wer": 0.00012400133361639945
+      }
+    },
+    "E3": {
+      "combined": {
+        "mean_wer": 0.09617061187749232,
+        "n_seeds": 3,
+        "relative_wer_improvement_percent": 2.4673625075808308,
+        "sample_std_wer": 5.532547070675508e-05
+      },
+      "test-clean": {
+        "mean_wer": 0.05758072931399727,
+        "n_seeds": 3,
+        "relative_wer_improvement_percent": -2.5985663082437185,
+        "sample_std_wer": 5.76131114961041e-05
+      },
+      "test-other": {
+        "mean_wer": 0.13486630611550243,
+        "n_seeds": 3,
+        "relative_wer_improvement_percent": 4.486406856836753,
+        "sample_std_wer": 6.81810687088955e-05
+      }
+    }
+  },
+  "baseline": {
+    "combined": {
+      "deletion_rate": 0.010187991577675174,
+      "deletions": 1079,
+      "elapsed_seconds": 128.0096083759563,
+      "generation_seconds": 126.63185899995733,
+      "insertion_rate": 0.01645752485624451,
+      "insertions": 1743,
+      "n_recordings": 5559,
+      "n_segments": 5575,
+      "n_truncated_recordings": 3,
+      "n_truncated_segments": 3,
+      "recording_truncation_rate": 0.0005396654074473826,
+      "segment_truncation_rate": 0.0005381165919282511,
+      "substitution_rate": 0.07195800168068814,
+      "substitutions": 7621,
+      "total_errors": 10443,
+      "total_words": 105909,
+      "wer": 0.09860351811460782
+    },
+    "test-clean": {
+      "deletion_rate": 0.006543836158937899,
+      "deletions": 347,
+      "elapsed_seconds": 61.3642077089753,
+      "generation_seconds": 60.660842624958605,
+      "insertion_rate": 0.007675335206592868,
+      "insertions": 407,
+      "n_recordings": 2620,
+      "n_segments": 2629,
+      "n_truncated_recordings": 0,
+      "n_truncated_segments": 0,
+      "recording_truncation_rate": 0.0,
+      "segment_truncation_rate": 0.0,
+      "substitution_rate": 0.04190318139815566,
+      "substitutions": 2222,
+      "total_errors": 2976,
+      "total_words": 53027,
+      "wer": 0.05612235276368643
+    },
+    "test-other": {
+      "deletion_rate": 0.01384213910215196,
+      "deletions": 732,
+      "elapsed_seconds": 66.645400666981,
+      "generation_seconds": 65.97101637499873,
+      "insertion_rate": 0.025263794864036914,
+      "insertions": 1336,
+      "n_recordings": 2939,
+      "n_segments": 2946,
+      "n_truncated_recordings": 3,
+      "n_truncated_segments": 3,
+      "recording_truncation_rate": 0.0010207553589656345,
+      "segment_truncation_rate": 0.0010183299389002036,
+      "substitution_rate": 0.10209523089141863,
+      "substitutions": 5399,
+      "total_errors": 7467,
+      "total_words": 52882,
+      "wer": 0.1412011648576075
+    }
+  },
+  "complete": true,
+  "datasets": {
+    "test-clean": {
+      "fingerprint": "b489c6e10b6ff146e7fc504b461fc39bc468b53c81423762bfa3a8bd55961785",
+      "n_recordings": 2620,
+      "n_segments": 2629,
+      "recordings_sha256": "19994a16dc9d767096243313d00503336842c83fa36d991acc2935de9a072881"
+    },
+    "test-other": {
+      "fingerprint": "32c1c4634464fe02fed22dfe56198062a6714c73f379bf5c85d0652d8828cb34",
+      "n_recordings": 2939,
+      "n_segments": 2946,
+      "recordings_sha256": "df2cf3e92e0a34cfdfd6b12e9670940920eb558327a142af0d63a5cf13b20bfe"
+    }
+  },
+  "expected_runs": 10,
+  "pairwise": {
+    "E2-E1": {
+      "combined": {
+        "mean_wer_difference_pp": -0.148869941805387,
+        "per_seed_wer_difference_pp": {
+          "42": -0.1605151592404805,
+          "43": -0.13030054103050775,
+          "44": -0.15579412514517277
+        },
+        "sample_std_difference_pp": 0.01625389259795416
+      },
+      "test-clean": {
+        "mean_wer_difference_pp": -0.021372759789037993,
+        "per_seed_wer_difference_pp": {
+          "42": -0.024515812699190537,
+          "43": 0.0,
+          "44": -0.03960246666792344
+        },
+        "sample_std_difference_pp": 0.019987444252405322
+      },
+      "test-other": {
+        "mean_wer_difference_pp": -0.276716715202401,
+        "per_seed_wer_difference_pp": {
+          "42": -0.296887409704627,
+          "43": -0.26095836012253737,
+          "44": -0.27230437578003863
+        },
+        "sample_std_difference_pp": 0.01836642875878879
+      }
+    },
+    "E3-E1": {
+      "combined": {
+        "mean_wer_difference_pp": -0.17782561758994397,
+        "per_seed_wer_difference_pp": {
+          "42": -0.17845508880265232,
+          "43": -0.16712460697391185,
+          "44": -0.18789715699326776
+        },
+        "sample_std_difference_pp": 0.010400571334421111
+      },
+      "test-clean": {
+        "mean_wer_difference_pp": -0.06788994285929796,
+        "per_seed_wer_difference_pp": {
+          "42": -0.06788994285929772,
+          "43": -0.062232447621023146,
+          "44": -0.073547438097573
+        },
+        "sample_std_difference_pp": 0.005657495238274926
+      },
+      "test-other": {
+        "mean_wer_difference_pp": -0.28806273085990225,
+        "per_seed_wer_difference_pp": {
+          "42": -0.2893233992662919,
+          "43": -0.27230437578003863,
+          "44": -0.30256041753337626
+        },
+        "sample_std_difference_pp": 0.015167365600791695
+      }
+    },
+    "E3-E2": {
+      "combined": {
+        "mean_wer_difference_pp": -0.02895567578455697,
+        "per_seed_wer_difference_pp": {
+          "42": -0.01793992956217183,
+          "43": -0.036824065943404094,
+          "44": -0.03210303184809499
+        },
+        "sample_std_difference_pp": 0.009827616158522989
+      },
+      "test-clean": {
+        "mean_wer_difference_pp": -0.04651718307025996,
+        "per_seed_wer_difference_pp": {
+          "42": -0.04337413016010719,
+          "43": -0.062232447621023146,
+          "44": -0.033944971429649556
+        },
+        "sample_std_difference_pp": 0.014403277874025648
+      },
+      "test-other": {
+        "mean_wer_difference_pp": -0.011346015657501263,
+        "per_seed_wer_difference_pp": {
+          "42": 0.0075640104383351,
+          "43": -0.011346015657501263,
+          "44": -0.030256041753337626
+        },
+        "sample_std_difference_pp": 0.018910026095836363
+      }
+    }
+  },
+  "primary_checkpoint": 200,
+  "provenance_sha256": "8f0ac727342c458ca37e0e7cc0a2de02febb28f656e6dcab4478544566f7a416",
+  "reference_word_counts_sha256": "baeeb17b41bd148fdf2d3d2a2f6ea8fa14aa133c253212916ae76f23e6d31787",
+  "runs": [
+    {
+      "arm": "E0",
+      "checkpoint_step": 0,
+      "metrics": {
+        "combined": {
+          "deletion_rate": 0.010187991577675174,
+          "deletions": 1079,
+          "elapsed_seconds": 128.0096083759563,
+          "generation_seconds": 126.63185899995733,
+          "insertion_rate": 0.01645752485624451,
+          "insertions": 1743,
+          "n_recordings": 5559,
+          "n_segments": 5575,
+          "n_truncated_recordings": 3,
+          "n_truncated_segments": 3,
+          "recording_truncation_rate": 0.0005396654074473826,
+          "relative_wer_improvement_percent": 0.0,
+          "segment_truncation_rate": 0.0005381165919282511,
+          "substitution_rate": 0.07195800168068814,
+          "substitutions": 7621,
+          "total_errors": 10443,
+          "total_words": 105909,
+          "wer": 0.09860351811460782
+        },
+        "test-clean": {
+          "deletion_rate": 0.006543836158937899,
+          "deletions": 347,
+          "elapsed_seconds": 61.3642077089753,
+          "generation_seconds": 60.660842624958605,
+          "insertion_rate": 0.007675335206592868,
+          "insertions": 407,
+          "n_recordings": 2620,
+          "n_segments": 2629,
+          "n_truncated_recordings": 0,
+          "n_truncated_segments": 0,
+          "recording_truncation_rate": 0.0,
+          "relative_wer_improvement_percent": 0.0,
+          "segment_truncation_rate": 0.0,
+          "substitution_rate": 0.04190318139815566,
+          "substitutions": 2222,
+          "total_errors": 2976,
+          "total_words": 53027,
+          "wer": 0.05612235276368643
+        },
+        "test-other": {
+          "deletion_rate": 0.01384213910215196,
+          "deletions": 732,
+          "elapsed_seconds": 66.645400666981,
+          "generation_seconds": 65.97101637499873,
+          "insertion_rate": 0.025263794864036914,
+          "insertions": 1336,
+          "n_recordings": 2939,
+          "n_segments": 2946,
+          "n_truncated_recordings": 3,
+          "n_truncated_segments": 3,
+          "recording_truncation_rate": 0.0010207553589656345,
+          "relative_wer_improvement_percent": 0.0,
+          "segment_truncation_rate": 0.0010183299389002036,
+          "substitution_rate": 0.10209523089141863,
+          "substitutions": 5399,
+          "total_errors": 7467,
+          "total_words": 52882,
+          "wer": 0.1412011648576075
+        }
+      },
+      "result_sha256": "da49c204b340ed44460e9d5deacd1f4eca9f5a55e2e3314ec456005a9057559a",
+      "run_fingerprint": "7b42add32825d411b5c48eeaa6388029d3fa4fd6dbb4ab376d9cf6f270367e3b",
+      "seed": 42
+    },
+    {
+      "arm": "E1",
+      "checkpoint_sha256": "72647278699eaec75cb5c8f75499139d764ce66dae635b12c28f7b4f78f7eee4",
+      "checkpoint_step": 200,
+      "metrics": {
+        "combined": {
+          "deletion_rate": 0.010310738464153188,
+          "deletions": 1092,
+          "elapsed_seconds": 118.48911991599016,
+          "generation_seconds": 116.84379679104313,
+          "insertion_rate": 0.0145596691499306,
+          "insertions": 1542,
+          "n_recordings": 5559,
+          "n_segments": 5575,
+          "n_truncated_recordings": 3,
+          "n_truncated_segments": 3,
+          "recording_truncation_rate": 0.0005396654074473826,
+          "relative_wer_improvement_percent": 0.5936991286028888,
+          "segment_truncation_rate": 0.0005381165919282511,
+          "substitution_rate": 0.07314770227270581,
+          "substitutions": 7747,
+          "total_errors": 10381,
+          "total_words": 105909,
+          "wer": 0.0980181098867896
+        },
+        "test-clean": {
+          "deletion_rate": 0.006826710920851641,
+          "deletions": 362,
+          "elapsed_seconds": 56.83890187495854,
+          "generation_seconds": 56.11337291600648,
+          "insertion_rate": 0.00786391838120203,
+          "insertions": 417,
+          "n_recordings": 2620,
+          "n_segments": 2629,
+          "n_truncated_recordings": 0,
+          "n_truncated_segments": 0,
+          "recording_truncation_rate": 0.0,
+          "relative_wer_improvement_percent": -3.897849462365584,
+          "segment_truncation_rate": 0.0,
+          "substitution_rate": 0.043619288287099024,
+          "substitutions": 2313,
+          "total_errors": 3092,
+          "total_words": 53027,
+          "wer": 0.058309917589152695
+        },
+        "test-other": {
+          "deletion_rate": 0.013804319049960288,
+          "deletions": 730,
+          "elapsed_seconds": 61.65021804103162,
+          "generation_seconds": 60.73042387503665,
+          "insertion_rate": 0.021273779357815513,
+          "insertions": 1125,
+          "n_recordings": 2939,
+          "n_segments": 2946,
+          "n_truncated_recordings": 3,
+          "n_truncated_segments": 3,
+          "recording_truncation_rate": 0.0010207553589656345,
+          "relative_wer_improvement_percent": 2.3838221507968327,
+          "segment_truncation_rate": 0.0010183299389002036,
+          "substitution_rate": 0.10275708180477289,
+          "substitutions": 5434,
+          "total_errors": 7289,
+          "total_words": 52882,
+          "wer": 0.1378351802125487
+        }
+      },
+      "result_sha256": "5d736db0d0d44dff1fc62cc506c399ed436da103fff41558a459906862be630f",
+      "run_fingerprint": "dbf8d65b9cf52d19930c098757190a55be949a70e3e2692a7bba48dd63f47d82",
+      "seed": 42
+    },
+    {
+      "arm": "E1",
+      "checkpoint_sha256": "0aed4b29e201e2360cf80fd5a42832239a1b6a9f6878e2c5c4a592cb6d798c80",
+      "checkpoint_step": 200,
+      "metrics": {
+        "combined": {
+          "deletion_rate": 0.010244643986818873,
+          "deletions": 1085,
+          "elapsed_seconds": 117.9038847500924,
+          "generation_seconds": 116.42313358304091,
+          "insertion_rate": 0.014550227081739983,
+          "insertions": 1541,
+          "n_recordings": 5559,
+          "n_segments": 5575,
+          "n_truncated_recordings": 3,
+          "n_truncated_segments": 3,
+          "recording_truncation_rate": 0.0005396654074473826,
+          "relative_wer_improvement_percent": 0.8139423537297664,
+          "segment_truncation_rate": 0.0005381165919282511,
+          "substitution_rate": 0.07300607124984657,
+          "substitutions": 7732,
+          "total_errors": 10358,
+          "total_words": 105909,
+          "wer": 0.09780094231840543
+        },
+        "test-clean": {
+          "deletion_rate": 0.006807852603390725,
+          "deletions": 361,
+          "elapsed_seconds": 57.115170541103,
+          "generation_seconds": 56.33223166607786,
+          "insertion_rate": 0.00786391838120203,
+          "insertions": 417,
+          "n_recordings": 2620,
+          "n_segments": 2629,
+          "n_truncated_recordings": 0,
+          "n_truncated_segments": 0,
+          "recording_truncation_rate": 0.0,
+          "relative_wer_improvement_percent": -3.5954301075268758,
+          "segment_truncation_rate": 0.0,
+          "substitution_rate": 0.043468421747411695,
+          "substitutions": 2305,
+          "total_errors": 3083,
+          "total_words": 53027,
+          "wer": 0.05814019273200445
+        },
+        "test-other": {
+          "deletion_rate": 0.013690858893385272,
+          "deletions": 724,
+          "elapsed_seconds": 60.788714208989404,
+          "generation_seconds": 60.09090191696305,
+          "insertion_rate": 0.02125486933171968,
+          "insertions": 1124,
+          "n_recordings": 2939,
+          "n_segments": 2946,
+          "n_truncated_recordings": 3,
+          "n_truncated_segments": 3,
+          "recording_truncation_rate": 0.0010207553589656345,
+          "relative_wer_improvement_percent": 2.5713137806347937,
+          "segment_truncation_rate": 0.0010183299389002036,
+          "substitution_rate": 0.10262471162210204,
+          "substitutions": 5427,
+          "total_errors": 7275,
+          "total_words": 52882,
+          "wer": 0.137570439847207
+        }
+      },
+      "result_sha256": "7094e8ca9727b1d5ec8b9826ddaab31d2525a935ea10a47d4ec86e79d7f96c2d",
+      "run_fingerprint": "84352b191822b8835c287bb1d0f27b6a89a312db78820d7a435753671a83be23",
+      "seed": 43
+    },
+    {
+      "arm": "E1",
+      "checkpoint_sha256": "4e246db30a44df6025bc3929e0c51145b7baf617ffd47aa9143e4ccb70543c25",
+      "checkpoint_step": 200,
+      "metrics": {
+        "combined": {
+          "deletion_rate": 0.010310738464153188,
+          "deletions": 1092,
+          "elapsed_seconds": 118.11573204095475,
+          "generation_seconds": 116.75013149902225,
+          "insertion_rate": 0.01458799535450245,
+          "insertions": 1545,
+          "n_recordings": 5559,
+          "n_segments": 5575,
+          "n_truncated_recordings": 3,
+          "n_truncated_segments": 3,
+          "recording_truncation_rate": 0.0005396654074473826,
+          "relative_wer_improvement_percent": 0.5841233362060662,
+          "segment_truncation_rate": 0.0005381165919282511,
+          "substitution_rate": 0.07312881813632457,
+          "substitutions": 7745,
+          "total_errors": 10382,
+          "total_words": 105909,
+          "wer": 0.09802755195498022
+        },
+        "test-clean": {
+          "deletion_rate": 0.006807852603390725,
+          "deletions": 361,
+          "elapsed_seconds": 57.867100375005975,
+          "generation_seconds": 57.17817233304959,
+          "insertion_rate": 0.007920493333584777,
+          "insertions": 420,
+          "n_recordings": 2620,
+          "n_segments": 2629,
+          "n_truncated_recordings": 0,
+          "n_truncated_segments": 0,
+          "recording_truncation_rate": 0.0,
+          "relative_wer_improvement_percent": -3.9314516129032167,
+          "segment_truncation_rate": 0.0,
+          "substitution_rate": 0.04360042996963811,
+          "substitutions": 2312,
+          "total_errors": 3093,
+          "total_words": 53027,
+          "wer": 0.05832877590661361
+        },
+        "test-other": {
+          "deletion_rate": 0.013823229076056124,
+          "deletions": 731,
+          "elapsed_seconds": 60.24863166594878,
+          "generation_seconds": 59.57195916597266,
+          "insertion_rate": 0.021273779357815513,
+          "insertions": 1125,
+          "n_recordings": 2939,
+          "n_segments": 2946,
+          "n_truncated_recordings": 3,
+          "n_truncated_segments": 3,
+          "recording_truncation_rate": 0.0010207553589656345,
+          "relative_wer_improvement_percent": 2.3838221507968327,
+          "segment_truncation_rate": 0.0010183299389002036,
+          "substitution_rate": 0.10273817177867706,
+          "substitutions": 5433,
+          "total_errors": 7289,
+          "total_words": 52882,
+          "wer": 0.1378351802125487
+        }
+      },
+      "result_sha256": "506b43366de29647c8241bff4dca99745d6cc9620b63eade7e96667b4506f5e6",
+      "run_fingerprint": "e74499c3a810dfdf5d66c5ab762b39c6aebbb5b07c5009523349630f304d7661",
+      "seed": 44
+    },
+    {
+      "arm": "E2",
+      "checkpoint_sha256": "8908ec487f9f593c6d125bc2dab3821d58243ea610a098ef3243daab37b84e9e",
+      "checkpoint_step": 200,
+      "metrics": {
+        "combined": {
+          "deletion_rate": 0.01035794880510627,
+          "deletions": 1097,
+          "elapsed_seconds": 118.78056158311665,
+          "generation_seconds": 117.40751608309802,
+          "insertion_rate": 0.013690998876393886,
+          "insertions": 1450,
+          "n_recordings": 5559,
+          "n_segments": 5575,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.00017988846914912754,
+          "relative_wer_improvement_percent": 2.2215838360624356,
+          "segment_truncation_rate": 0.00017937219730941703,
+          "substitution_rate": 0.07236401061288465,
+          "substitutions": 7664,
+          "total_errors": 10211,
+          "total_words": 105909,
+          "wer": 0.0964129582943848
+        },
+        "test-clean": {
+          "deletion_rate": 0.0068832858732343905,
+          "deletions": 365,
+          "elapsed_seconds": 56.83470887504518,
+          "generation_seconds": 56.14151458302513,
+          "insertion_rate": 0.007788485111358365,
+          "insertions": 413,
+          "n_recordings": 2620,
+          "n_segments": 2629,
+          "n_truncated_recordings": 0,
+          "n_truncated_segments": 0,
+          "recording_truncation_rate": 0.0,
+          "relative_wer_improvement_percent": -3.4610215053763445,
+          "segment_truncation_rate": 0.0,
+          "substitution_rate": 0.043392988477568034,
+          "substitutions": 2301,
+          "total_errors": 3079,
+          "total_words": 53027,
+          "wer": 0.05806475946216079
+        },
+        "test-other": {
+          "deletion_rate": 0.01384213910215196,
+          "deletions": 732,
+          "elapsed_seconds": 61.94585270807147,
+          "generation_seconds": 61.26600150007289,
+          "insertion_rate": 0.019609697061381944,
+          "insertions": 1037,
+          "n_recordings": 2939,
+          "n_segments": 2946,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.0003402517863218782,
+          "relative_wer_improvement_percent": 4.486406856836753,
+          "segment_truncation_rate": 0.00033944331296673454,
+          "substitution_rate": 0.10141446995196854,
+          "substitutions": 5363,
+          "total_errors": 7132,
+          "total_words": 52882,
+          "wer": 0.13486630611550243
+        }
+      },
+      "result_sha256": "17f95f31578df2fa956fd0b2e205889c0f1399e8d2c36c9f81b2a5e0a89a15ef",
+      "run_fingerprint": "6bea97dbf06d3e5f0e493e76d0ffc4e5333f3ebb8ab980ecfad7e41d8d2c87b4",
+      "seed": 42
+    },
+    {
+      "arm": "E2",
+      "checkpoint_sha256": "ec21e436cd2e83cac399cecdef4ba282729af96443742f1209b11775b9df9ab0",
+      "checkpoint_step": 200,
+      "metrics": {
+        "combined": {
+          "deletion_rate": 0.010301296395962571,
+          "deletions": 1091,
+          "elapsed_seconds": 118.6494646249339,
+          "generation_seconds": 117.25393999996595,
+          "insertion_rate": 0.013728767149156352,
+          "insertions": 1454,
+          "n_recordings": 5559,
+          "n_segments": 5575,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.00017988846914912754,
+          "relative_wer_improvement_percent": 2.1354017044910463,
+          "segment_truncation_rate": 0.00017937219730941703,
+          "substitution_rate": 0.07246787336298142,
+          "substitutions": 7675,
+          "total_errors": 10220,
+          "total_words": 105909,
+          "wer": 0.09649793690810035
+        },
+        "test-clean": {
+          "deletion_rate": 0.006845569238312557,
+          "deletions": 363,
+          "elapsed_seconds": 57.03404574992601,
+          "generation_seconds": 56.32891245896462,
+          "insertion_rate": 0.007826201746280197,
+          "insertions": 415,
+          "n_recordings": 2620,
+          "n_segments": 2629,
+          "n_truncated_recordings": 0,
+          "n_truncated_segments": 0,
+          "recording_truncation_rate": 0.0,
+          "relative_wer_improvement_percent": -3.5954301075268758,
+          "segment_truncation_rate": 0.0,
+          "substitution_rate": 0.043468421747411695,
+          "substitutions": 2305,
+          "total_errors": 3083,
+          "total_words": 53027,
+          "wer": 0.05814019273200445
+        },
+        "test-other": {
+          "deletion_rate": 0.013766498997768616,
+          "deletions": 728,
+          "elapsed_seconds": 61.61541887500789,
+          "generation_seconds": 60.92502754100133,
+          "insertion_rate": 0.019647517113573616,
+          "insertions": 1039,
+          "n_recordings": 2939,
+          "n_segments": 2946,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.0003402517863218782,
+          "relative_wer_improvement_percent": 4.419445560466054,
+          "segment_truncation_rate": 0.00033944331296673454,
+          "substitution_rate": 0.10154684013463938,
+          "substitutions": 5370,
+          "total_errors": 7137,
+          "total_words": 52882,
+          "wer": 0.13496085624598161
+        }
+      },
+      "result_sha256": "be2f33d165efa4c6fcc81f014849c312b8c3f86fefebcdc069936fabc9491c56",
+      "run_fingerprint": "95a7f174b85bb04522ca02bed313e6c9434158d7e3086bd9ca066840be4d712c",
+      "seed": 43
+    },
+    {
+      "arm": "E2",
+      "checkpoint_sha256": "6d7d5c5221864f2b7ae216c7809548bd479318a0d2d8bcc063c40e4835665775",
+      "checkpoint_step": 200,
+      "metrics": {
+        "combined": {
+          "deletion_rate": 0.010329622600534421,
+          "deletions": 1094,
+          "elapsed_seconds": 117.6882090009749,
+          "generation_seconds": 116.31618725089356,
+          "insertion_rate": 0.013690998876393886,
+          "insertions": 1450,
+          "n_recordings": 5559,
+          "n_segments": 5575,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.00017988846914912754,
+          "relative_wer_improvement_percent": 2.164129081681514,
+          "segment_truncation_rate": 0.00017937219730941703,
+          "substitution_rate": 0.07244898922660019,
+          "substitutions": 7673,
+          "total_errors": 10217,
+          "total_words": 105909,
+          "wer": 0.0964696107035285
+        },
+        "test-clean": {
+          "deletion_rate": 0.006921002508156223,
+          "deletions": 367,
+          "elapsed_seconds": 57.50779245898593,
+          "generation_seconds": 56.81015266699251,
+          "insertion_rate": 0.0077130518415147,
+          "insertions": 409,
+          "n_recordings": 2620,
+          "n_segments": 2629,
+          "n_truncated_recordings": 0,
+          "n_truncated_segments": 0,
+          "recording_truncation_rate": 0.0,
+          "relative_wer_improvement_percent": -3.225806451612902,
+          "segment_truncation_rate": 0.0,
+          "substitution_rate": 0.04329869689026345,
+          "substitutions": 2296,
+          "total_errors": 3072,
+          "total_words": 53027,
+          "wer": 0.057932751239934376
+        },
+        "test-other": {
+          "deletion_rate": 0.01374758897167278,
+          "deletions": 727,
+          "elapsed_seconds": 60.18041654198896,
+          "generation_seconds": 59.506034583901055,
+          "insertion_rate": 0.019685337165765288,
+          "insertions": 1041,
+          "n_recordings": 2939,
+          "n_segments": 2946,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.0003402517863218782,
+          "relative_wer_improvement_percent": 4.312307486272927,
+          "segment_truncation_rate": 0.00033944331296673454,
+          "substitution_rate": 0.10167921031731024,
+          "substitutions": 5377,
+          "total_errors": 7145,
+          "total_words": 52882,
+          "wer": 0.13511213645474832
+        }
+      },
+      "result_sha256": "50e85e0255ce9bd145684cb22d8ad0e9acf360eae97abcb67eea8eb1505499fa",
+      "run_fingerprint": "bfef88ec68e6db4a1143a113d18fc5230abb6e3a2825e63f15b605977bc3c02d",
+      "seed": 44
+    },
+    {
+      "arm": "E3",
+      "checkpoint_sha256": "a08fab10640b264ce65f43a2e758c8e295000f015d2a3b1b491a5fe97d17acdc",
+      "checkpoint_step": 200,
+      "metrics": {
+        "combined": {
+          "deletion_rate": 0.010339064668725037,
+          "deletions": 1095,
+          "elapsed_seconds": 118.6585327499779,
+          "generation_seconds": 117.25549866701476,
+          "insertion_rate": 0.01346438923981909,
+          "insertions": 1426,
+          "n_recordings": 5559,
+          "n_segments": 5575,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.00017988846914912754,
+          "relative_wer_improvement_percent": 2.403523891602037,
+          "segment_truncation_rate": 0.00017937219730941703,
+          "substitution_rate": 0.07243010509021897,
+          "substitutions": 7671,
+          "total_errors": 10192,
+          "total_words": 105909,
+          "wer": 0.09623355899876308
+        },
+        "test-clean": {
+          "deletion_rate": 0.006788994285929809,
+          "deletions": 360,
+          "elapsed_seconds": 57.34944799996447,
+          "generation_seconds": 56.64041683299001,
+          "insertion_rate": 0.007543326984366455,
+          "insertions": 400,
+          "n_recordings": 2620,
+          "n_segments": 2629,
+          "n_truncated_recordings": 0,
+          "n_truncated_segments": 0,
+          "recording_truncation_rate": 0.0,
+          "relative_wer_improvement_percent": -2.6881720430107516,
+          "segment_truncation_rate": 0.0,
+          "substitution_rate": 0.04329869689026345,
+          "substitutions": 2296,
+          "total_errors": 3056,
+          "total_words": 53027,
+          "wer": 0.05763101816055972
+        },
+        "test-other": {
+          "deletion_rate": 0.013898869180439468,
+          "deletions": 735,
+          "elapsed_seconds": 61.309084750013426,
+          "generation_seconds": 60.61508183402475,
+          "insertion_rate": 0.01940168677432775,
+          "insertions": 1026,
+          "n_recordings": 2939,
+          "n_segments": 2946,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.0003402517863218782,
+          "relative_wer_improvement_percent": 4.43283781974019,
+          "segment_truncation_rate": 0.00033944331296673454,
+          "substitution_rate": 0.10164139026511856,
+          "substitutions": 5375,
+          "total_errors": 7136,
+          "total_words": 52882,
+          "wer": 0.13494194621988578
+        }
+      },
+      "result_sha256": "05f471800fe4726f459af8431ec4d991156dcd9684c9f4fc2fb8b095d4cb5887",
+      "run_fingerprint": "b256379c5475e03986432d21d632ea3f07abc8eddeba46dfec9d5512d8e89bcd",
+      "seed": 42
+    },
+    {
+      "arm": "E3",
+      "checkpoint_sha256": "c3e8f1fbff8b1a2e48ec499f634c36eea97796c3cfa44f3c2d6fd2446c48765c",
+      "checkpoint_step": 200,
+      "metrics": {
+        "combined": {
+          "deletion_rate": 0.010301296395962571,
+          "deletions": 1091,
+          "elapsed_seconds": 118.80092212511227,
+          "generation_seconds": 117.38455604214687,
+          "insertion_rate": 0.01343606303524724,
+          "insertions": 1423,
+          "n_recordings": 5559,
+          "n_segments": 5575,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.00017988846914912754,
+          "relative_wer_improvement_percent": 2.5088576079670575,
+          "segment_truncation_rate": 0.00017937219730941703,
+          "substitution_rate": 0.07239233681745649,
+          "substitutions": 7667,
+          "total_errors": 10181,
+          "total_words": 105909,
+          "wer": 0.09612969624866631
+        },
+        "test-clean": {
+          "deletion_rate": 0.006788994285929809,
+          "deletions": 360,
+          "elapsed_seconds": 57.56173470907379,
+          "generation_seconds": 56.84666579205077,
+          "insertion_rate": 0.007524468666905539,
+          "insertions": 399,
+          "n_recordings": 2620,
+          "n_segments": 2629,
+          "n_truncated_recordings": 0,
+          "n_truncated_segments": 0,
+          "recording_truncation_rate": 0.0,
+          "relative_wer_improvement_percent": -2.486559139784942,
+          "segment_truncation_rate": 0.0,
+          "substitution_rate": 0.04320440530295887,
+          "substitutions": 2291,
+          "total_errors": 3050,
+          "total_words": 53027,
+          "wer": 0.05751786825579422
+        },
+        "test-other": {
+          "deletion_rate": 0.013823229076056124,
+          "deletions": 731,
+          "elapsed_seconds": 61.239187416038476,
+          "generation_seconds": 60.5378902500961,
+          "insertion_rate": 0.019363866722136077,
+          "insertions": 1024,
+          "n_recordings": 2939,
+          "n_segments": 2946,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.0003402517863218782,
+          "relative_wer_improvement_percent": 4.499799116110889,
+          "segment_truncation_rate": 0.00033944331296673454,
+          "substitution_rate": 0.10166030029121441,
+          "substitutions": 5376,
+          "total_errors": 7131,
+          "total_words": 52882,
+          "wer": 0.1348473960894066
+        }
+      },
+      "result_sha256": "bd8df4e31e9f268ffee8fc60bc0def7f83b0754af58b088863ceb7a90d225552",
+      "run_fingerprint": "bc0f15cd8e2aa512ede96c1555f63febe569b92138ec51e8fb9bafa35733277c",
+      "seed": 43
+    },
+    {
+      "arm": "E3",
+      "checkpoint_sha256": "ac78a0bdc5f8d77d6bf4894d5817d2c08e0a0bd0034426547626367442af3f11",
+      "checkpoint_step": 200,
+      "metrics": {
+        "combined": {
+          "deletion_rate": 0.010329622600534421,
+          "deletions": 1094,
+          "elapsed_seconds": 117.32392770808656,
+          "generation_seconds": 115.91680066694971,
+          "insertion_rate": 0.013473831308009707,
+          "insertions": 1427,
+          "n_recordings": 5559,
+          "n_segments": 5575,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.00017988846914912754,
+          "relative_wer_improvement_percent": 2.489706023173412,
+          "segment_truncation_rate": 0.00017937219730941703,
+          "substitution_rate": 0.07234512647650342,
+          "substitutions": 7662,
+          "total_errors": 10183,
+          "total_words": 105909,
+          "wer": 0.09614858038504755
+        },
+        "test-clean": {
+          "deletion_rate": 0.006807852603390725,
+          "deletions": 361,
+          "elapsed_seconds": 56.716090250061825,
+          "generation_seconds": 55.996897291974165,
+          "insertion_rate": 0.007581043619288287,
+          "insertions": 402,
+          "n_recordings": 2620,
+          "n_segments": 2629,
+          "n_truncated_recordings": 0,
+          "n_truncated_segments": 0,
+          "recording_truncation_rate": 0.0,
+          "relative_wer_improvement_percent": -2.6209677419354738,
+          "segment_truncation_rate": 0.0,
+          "substitution_rate": 0.04320440530295887,
+          "substitutions": 2291,
+          "total_errors": 3054,
+          "total_words": 53027,
+          "wer": 0.05759330152563788
+        },
+        "test-other": {
+          "deletion_rate": 0.013861049128247796,
+          "deletions": 733,
+          "elapsed_seconds": 60.60783745802473,
+          "generation_seconds": 59.91990337497555,
+          "insertion_rate": 0.01938277674823191,
+          "insertions": 1025,
+          "n_recordings": 2939,
+          "n_segments": 2946,
+          "n_truncated_recordings": 1,
+          "n_truncated_segments": 1,
+          "recording_truncation_rate": 0.0003402517863218782,
+          "relative_wer_improvement_percent": 4.52658363465916,
+          "segment_truncation_rate": 0.00033944331296673454,
+          "substitution_rate": 0.10156575016073523,
+          "substitutions": 5371,
+          "total_errors": 7129,
+          "total_words": 52882,
+          "wer": 0.13480957603721494
+        }
+      },
+      "result_sha256": "11adaa6174c49bbbeb10f701954a4681941305e6e26338d2bed62a7674ec4165",
+      "run_fingerprint": "8ce81430e9d7164a00fd16e70efcf7cc0f0182905f64ebd23ca86db27180b652",
+      "seed": 44
+    }
+  ],
+  "total_evaluation_seconds": 1192.4199628751958,
+  "verified_runs": 10
+}

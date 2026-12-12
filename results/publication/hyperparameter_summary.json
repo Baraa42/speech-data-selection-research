@@ -1,0 +1,1054 @@
+{
+  "baseline": {
+    "combined": {
+      "deletion_rate": 0.009847074092884149,
+      "deletions": 1047,
+      "elapsed_seconds": 124.11212595901452,
+      "generation_seconds": 122.72563329199329,
+      "insertion_rate": 0.014728288471305232,
+      "insertions": 1566,
+      "n_recordings": 5567,
+      "n_segments": 5583,
+      "n_truncated_recordings": 1,
+      "n_truncated_segments": 1,
+      "recording_truncation_rate": 0.00017962996227770793,
+      "segment_truncation_rate": 0.00017911517105498835,
+      "substitution_rate": 0.07032146417621278,
+      "substitutions": 7477,
+      "total_errors": 10090,
+      "total_words": 106326,
+      "wer": 0.09489682674040216
+    },
+    "dev-clean": {
+      "deletion_rate": 0.0075185225738165625,
+      "deletions": 412,
+      "elapsed_seconds": 61.49084729200695,
+      "generation_seconds": 60.78183174994774,
+      "insertion_rate": 0.007992992444979743,
+      "insertions": 438,
+      "n_recordings": 2703,
+      "n_segments": 2712,
+      "n_truncated_recordings": 0,
+      "n_truncated_segments": 0,
+      "recording_truncation_rate": 0.0,
+      "segment_truncation_rate": 0.0,
+      "substitution_rate": 0.04292127449906931,
+      "substitutions": 2352,
+      "total_errors": 3202,
+      "total_words": 54798,
+      "wer": 0.05843278951786562
+    },
+    "dev-other": {
+      "deletion_rate": 0.012323396988045335,
+      "deletions": 635,
+      "elapsed_seconds": 62.62127866700757,
+      "generation_seconds": 61.94380154204555,
+      "insertion_rate": 0.021891010712622262,
+      "insertions": 1128,
+      "n_recordings": 2864,
+      "n_segments": 2871,
+      "n_truncated_recordings": 1,
+      "n_truncated_segments": 1,
+      "recording_truncation_rate": 0.00034916201117318437,
+      "segment_truncation_rate": 0.00034831069313827936,
+      "substitution_rate": 0.0994604875019407,
+      "substitutions": 5125,
+      "total_errors": 6888,
+      "total_words": 51528,
+      "wer": 0.13367489520260828
+    }
+  },
+  "pilot": {
+    "clip": 1.0,
+    "clipped_pct": 100.0,
+    "last_loss": 0.2545318707590923,
+    "lr": 1e-05,
+    "metrics": {
+      "50": {
+        "combined": {
+          "deletion_rate": 0.011953802456595752,
+          "deletions": 1271,
+          "elapsed_seconds": 119.22712491598213,
+          "generation_seconds": 117.82762220798759,
+          "insertion_rate": 0.011445930440343848,
+          "insertions": 1217,
+          "n_recordings": 5567,
+          "n_segments": 5583,
+          "n_truncated_recordings": 2,
+          "n_truncated_segments": 2,
+          "recording_truncation_rate": 0.00035925992455541585,
+          "segment_truncation_rate": 0.0003582303421099767,
+          "substitution_rate": 0.07454432594097399,
+          "substitutions": 7926,
+          "total_errors": 10414,
+          "total_words": 106326,
+          "wer": 0.09794405883791359
+        },
+        "dev-clean": {
+          "deletion_rate": 0.007828752874192489,
+          "deletions": 429,
+          "elapsed_seconds": 59.5126842079917,
+          "generation_seconds": 58.77485666598659,
+          "insertion_rate": 0.006916310814263294,
+          "insertions": 379,
+          "n_recordings": 2703,
+          "n_segments": 2712,
+          "n_truncated_recordings": 0,
+          "n_truncated_segments": 0,
+          "recording_truncation_rate": 0.0,
+          "segment_truncation_rate": 0.0,
+          "substitution_rate": 0.04629731012080733,
+          "substitutions": 2537,
+          "total_errors": 3345,
+          "total_words": 54798,
+          "wer": 0.06104237380926311
+        },
+        "dev-other": {
+          "deletion_rate": 0.016340630336904208,
+          "deletions": 842,
+          "elapsed_seconds": 59.714440707990434,
+          "generation_seconds": 59.052765542001,
+          "insertion_rate": 0.016263002639341717,
+          "insertions": 838,
+          "n_recordings": 2864,
+          "n_segments": 2871,
+          "n_truncated_recordings": 2,
+          "n_truncated_segments": 2,
+          "recording_truncation_rate": 0.0006983240223463687,
+          "segment_truncation_rate": 0.0006966213862765587,
+          "substitution_rate": 0.10458391554106505,
+          "substitutions": 5389,
+          "total_errors": 7069,
+          "total_words": 51528,
+          "wer": 0.13718754851731096
+        }
+      }
+    },
+    "name": "E1 pilot",
+    "protocol": {
+      "augmentation": false,
+      "hardware": {
+        "architecture": "arm64",
+        "backend": "mps",
+        "logical_cpu_count": 18,
+        "machine_model": "Mac17,8",
+        "physical_memory_bytes": 51539607552,
+        "processor": "Apple M5 Pro",
+        "system": "Darwin"
+      },
+      "precision": "fp32",
+      "training": {
+        "gradient_accumulation": 2,
+        "micro_batch_size": 8,
+        "optimizer_steps": 50,
+        "warmup_steps": 5,
+        "weight_decay": 0.01
+      },
+      "training_data": {
+        "configuration": {
+          "decoder_start_token_id": 50257,
+          "eos_token_id": 50256,
+          "features": {
+            "chunk_samples": 480000,
+            "hop_length": 160,
+            "mel_bins": 80,
+            "n_fft": 400,
+            "sample_rate": 16000,
+            "version": 1,
+            "waveform_normalization": false
+          },
+          "lowercase": true,
+          "max_target_positions": 448,
+          "prefix_tokens": [
+            50257,
+            50362
+          ],
+          "tokenizer_revision": "openai/whisper-tiny.en@87c7102498dcde7456f24cfd30239ca606ed9063"
+        },
+        "fingerprint": "4ca648d6bd44b03dfaad9fc4eae951d2a05fc5e29ef1ea25d572daef2034a7ad",
+        "manifest_sha256": {
+          "E1": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+          "E2": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+          "E3": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+        }
+      }
+    }
+  },
+  "sweep": [
+    {
+      "clip": 1.0,
+      "clipped_pct": 100.0,
+      "last_loss": 0.39630152061581614,
+      "lr": 1e-06,
+      "metrics": {
+        "100": {
+          "combined": {
+            "deletion_rate": 0.009621353196772191,
+            "deletions": 1023,
+            "elapsed_seconds": 119.05515487497905,
+            "generation_seconds": 117.64232499996433,
+            "insertion_rate": 0.013759569625491413,
+            "insertions": 1463,
+            "n_recordings": 5567,
+            "n_segments": 5583,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.07189210541165848,
+            "substitutions": 7644,
+            "total_errors": 10130,
+            "total_words": 106326,
+            "wer": 0.09527302823392209
+          },
+          "dev-clean": {
+            "deletion_rate": 0.007336034161830724,
+            "deletions": 402,
+            "elapsed_seconds": 59.07324754196452,
+            "generation_seconds": 58.31240820797393,
+            "insertion_rate": 0.00788349939778824,
+            "insertions": 432,
+            "n_recordings": 2703,
+            "n_segments": 2712,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.044362932953757435,
+            "substitutions": 2431,
+            "total_errors": 3265,
+            "total_words": 54798,
+            "wer": 0.0595824665133764
+          },
+          "dev-other": {
+            "deletion_rate": 0.012051700046576618,
+            "deletions": 621,
+            "elapsed_seconds": 59.98190733301453,
+            "generation_seconds": 59.3299167919904,
+            "insertion_rate": 0.020008539046731874,
+            "insertions": 1031,
+            "n_recordings": 2864,
+            "n_segments": 2871,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.10116829684831548,
+            "substitutions": 5213,
+            "total_errors": 6865,
+            "total_words": 51528,
+            "wer": 0.13322853594162398
+          }
+        },
+        "200": {
+          "combined": {
+            "deletion_rate": 0.009489682674040215,
+            "deletions": 1009,
+            "elapsed_seconds": 119.52494799997658,
+            "generation_seconds": 118.15653495892184,
+            "insertion_rate": 0.013524443692041458,
+            "insertions": 1438,
+            "n_recordings": 5567,
+            "n_segments": 5583,
+            "n_truncated_recordings": 1,
+            "n_truncated_segments": 1,
+            "recording_truncation_rate": 0.00017962996227770793,
+            "segment_truncation_rate": 0.00017911517105498835,
+            "substitution_rate": 0.07168519459022252,
+            "substitutions": 7622,
+            "total_errors": 10069,
+            "total_words": 106326,
+            "wer": 0.09469932095630419
+          },
+          "dev-clean": {
+            "deletion_rate": 0.0065695828314902005,
+            "deletions": 360,
+            "elapsed_seconds": 59.59940220799763,
+            "generation_seconds": 58.87960204196861,
+            "insertion_rate": 0.0073725318442278915,
+            "insertions": 404,
+            "n_recordings": 2703,
+            "n_segments": 2712,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.04392496076499142,
+            "substitutions": 2407,
+            "total_errors": 3171,
+            "total_words": 54798,
+            "wer": 0.057867075440709514
+          },
+          "dev-other": {
+            "deletion_rate": 0.01259509392951405,
+            "deletions": 649,
+            "elapsed_seconds": 59.92554579197895,
+            "generation_seconds": 59.27693291695323,
+            "insertion_rate": 0.020066759819903742,
+            "insertions": 1034,
+            "n_recordings": 2864,
+            "n_segments": 2871,
+            "n_truncated_recordings": 1,
+            "n_truncated_segments": 1,
+            "recording_truncation_rate": 0.00034916201117318437,
+            "segment_truncation_rate": 0.00034831069313827936,
+            "substitution_rate": 0.10120711069709673,
+            "substitutions": 5215,
+            "total_errors": 6898,
+            "total_words": 51528,
+            "wer": 0.13386896444651453
+          }
+        }
+      },
+      "name": "H1",
+      "protocol": {
+        "augmentation": false,
+        "hardware": {
+          "architecture": "arm64",
+          "backend": "mps",
+          "logical_cpu_count": 18,
+          "machine_model": "Mac17,8",
+          "physical_memory_bytes": 51539607552,
+          "processor": "Apple M5 Pro",
+          "system": "Darwin"
+        },
+        "precision": "fp32",
+        "training": {
+          "gradient_accumulation": 2,
+          "micro_batch_size": 8,
+          "optimizer_steps": 200,
+          "warmup_steps": 20,
+          "weight_decay": 0.01
+        },
+        "training_data": {
+          "configuration": {
+            "decoder_start_token_id": 50257,
+            "eos_token_id": 50256,
+            "features": {
+              "chunk_samples": 480000,
+              "hop_length": 160,
+              "mel_bins": 80,
+              "n_fft": 400,
+              "sample_rate": 16000,
+              "version": 1,
+              "waveform_normalization": false
+            },
+            "lowercase": true,
+            "max_target_positions": 448,
+            "prefix_tokens": [
+              50257,
+              50362
+            ],
+            "tokenizer_revision": "openai/whisper-tiny.en@87c7102498dcde7456f24cfd30239ca606ed9063"
+          },
+          "fingerprint": "4ca648d6bd44b03dfaad9fc4eae951d2a05fc5e29ef1ea25d572daef2034a7ad",
+          "manifest_sha256": {
+            "E1": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+            "E2": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+            "E3": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+          }
+        }
+      }
+    },
+    {
+      "clip": 1.0,
+      "clipped_pct": 100.0,
+      "last_loss": 0.17982562426477672,
+      "lr": 3e-06,
+      "metrics": {
+        "100": {
+          "combined": {
+            "deletion_rate": 0.011474145552357843,
+            "deletions": 1220,
+            "elapsed_seconds": 121.39618812513072,
+            "generation_seconds": 119.98501475004014,
+            "insertion_rate": 0.011398905253653857,
+            "insertions": 1212,
+            "n_recordings": 5567,
+            "n_segments": 5583,
+            "n_truncated_recordings": 1,
+            "n_truncated_segments": 1,
+            "recording_truncation_rate": 0.00017962996227770793,
+            "segment_truncation_rate": 0.00017911517105498835,
+            "substitution_rate": 0.0749957677331979,
+            "substitutions": 7974,
+            "total_errors": 10406,
+            "total_words": 106326,
+            "wer": 0.0978688185392096
+          },
+          "dev-clean": {
+            "deletion_rate": 0.007737508668199569,
+            "deletions": 424,
+            "elapsed_seconds": 60.567706625093706,
+            "generation_seconds": 59.83021445805207,
+            "insertion_rate": 0.006861564290667543,
+            "insertions": 376,
+            "n_recordings": 2703,
+            "n_segments": 2712,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.04658929157998467,
+            "substitutions": 2553,
+            "total_errors": 3353,
+            "total_words": 54798,
+            "wer": 0.061188364538851785
+          },
+          "dev-other": {
+            "deletion_rate": 0.015447911814935569,
+            "deletions": 796,
+            "elapsed_seconds": 60.828481500037014,
+            "generation_seconds": 60.15480029198807,
+            "insertion_rate": 0.016224188790560472,
+            "insertions": 836,
+            "n_recordings": 2864,
+            "n_segments": 2871,
+            "n_truncated_recordings": 1,
+            "n_truncated_segments": 1,
+            "recording_truncation_rate": 0.00034916201117318437,
+            "segment_truncation_rate": 0.00034831069313827936,
+            "substitution_rate": 0.10520493712156498,
+            "substitutions": 5421,
+            "total_errors": 7053,
+            "total_words": 51528,
+            "wer": 0.136877037727061
+          }
+        },
+        "200": {
+          "combined": {
+            "deletion_rate": 0.010552451893234015,
+            "deletions": 1122,
+            "elapsed_seconds": 120.51750495797023,
+            "generation_seconds": 119.08696312399115,
+            "insertion_rate": 0.013317532870605496,
+            "insertions": 1416,
+            "n_recordings": 5567,
+            "n_segments": 5583,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.07753512781445743,
+            "substitutions": 8244,
+            "total_errors": 10782,
+            "total_words": 106326,
+            "wer": 0.10140511257829693
+          },
+          "dev-clean": {
+            "deletion_rate": 0.0073907806854264756,
+            "deletions": 405,
+            "elapsed_seconds": 60.42974983295426,
+            "generation_seconds": 59.690876540960744,
+            "insertion_rate": 0.008084236650972663,
+            "insertions": 443,
+            "n_recordings": 2703,
+            "n_segments": 2712,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.04861491295302748,
+            "substitutions": 2664,
+            "total_errors": 3512,
+            "total_words": 54798,
+            "wer": 0.06408993028942662
+          },
+          "dev-other": {
+            "deletion_rate": 0.013914764788076385,
+            "deletions": 717,
+            "elapsed_seconds": 60.087755125015974,
+            "generation_seconds": 59.39608658303041,
+            "insertion_rate": 0.018882937432075763,
+            "insertions": 973,
+            "n_recordings": 2864,
+            "n_segments": 2871,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.10829063809967396,
+            "substitutions": 5580,
+            "total_errors": 7270,
+            "total_words": 51528,
+            "wer": 0.14108834031982612
+          }
+        }
+      },
+      "name": "H2",
+      "protocol": {
+        "augmentation": false,
+        "hardware": {
+          "architecture": "arm64",
+          "backend": "mps",
+          "logical_cpu_count": 18,
+          "machine_model": "Mac17,8",
+          "physical_memory_bytes": 51539607552,
+          "processor": "Apple M5 Pro",
+          "system": "Darwin"
+        },
+        "precision": "fp32",
+        "training": {
+          "gradient_accumulation": 2,
+          "micro_batch_size": 8,
+          "optimizer_steps": 200,
+          "warmup_steps": 20,
+          "weight_decay": 0.01
+        },
+        "training_data": {
+          "configuration": {
+            "decoder_start_token_id": 50257,
+            "eos_token_id": 50256,
+            "features": {
+              "chunk_samples": 480000,
+              "hop_length": 160,
+              "mel_bins": 80,
+              "n_fft": 400,
+              "sample_rate": 16000,
+              "version": 1,
+              "waveform_normalization": false
+            },
+            "lowercase": true,
+            "max_target_positions": 448,
+            "prefix_tokens": [
+              50257,
+              50362
+            ],
+            "tokenizer_revision": "openai/whisper-tiny.en@87c7102498dcde7456f24cfd30239ca606ed9063"
+          },
+          "fingerprint": "4ca648d6bd44b03dfaad9fc4eae951d2a05fc5e29ef1ea25d572daef2034a7ad",
+          "manifest_sha256": {
+            "E1": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+            "E2": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+            "E3": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+          }
+        }
+      }
+    },
+    {
+      "clip": 1.0,
+      "clipped_pct": 100.0,
+      "last_loss": 0.48605730980634687,
+      "lr": 5e-07,
+      "metrics": {
+        "100": {
+          "combined": {
+            "deletion_rate": 0.009875289204898144,
+            "deletions": 1050,
+            "elapsed_seconds": 122.70172691601329,
+            "generation_seconds": 121.29375112394337,
+            "insertion_rate": 0.014107556006997347,
+            "insertions": 1500,
+            "n_recordings": 5567,
+            "n_segments": 5583,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.07131839813404059,
+            "substitutions": 7583,
+            "total_errors": 10133,
+            "total_words": 106326,
+            "wer": 0.09530124334593608
+          },
+          "dev-clean": {
+            "deletion_rate": 0.007190043432242053,
+            "deletions": 394,
+            "elapsed_seconds": 61.623388540931046,
+            "generation_seconds": 60.882011957932264,
+            "insertion_rate": 0.008011241286178328,
+            "insertions": 439,
+            "n_recordings": 2703,
+            "n_segments": 2712,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.04387021424139567,
+            "substitutions": 2404,
+            "total_errors": 3237,
+            "total_words": 54798,
+            "wer": 0.05907149895981605
+          },
+          "dev-other": {
+            "deletion_rate": 0.01273094240024841,
+            "deletions": 656,
+            "elapsed_seconds": 61.07833837508224,
+            "generation_seconds": 60.4117391660111,
+            "insertion_rate": 0.02059074677845055,
+            "insertions": 1061,
+            "n_recordings": 2864,
+            "n_segments": 2871,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.10050846141903431,
+            "substitutions": 5179,
+            "total_errors": 6896,
+            "total_words": 51528,
+            "wer": 0.13383015059773326
+          }
+        },
+        "200": {
+          "combined": {
+            "deletion_rate": 0.009602543122096194,
+            "deletions": 1021,
+            "elapsed_seconds": 122.53541987505741,
+            "generation_seconds": 121.08631270902697,
+            "insertion_rate": 0.01389124014822339,
+            "insertions": 1477,
+            "n_recordings": 5567,
+            "n_segments": 5583,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.07147828376878657,
+            "substitutions": 7600,
+            "total_errors": 10098,
+            "total_words": 106326,
+            "wer": 0.09497206703910614
+          },
+          "dev-clean": {
+            "deletion_rate": 0.007263038797036389,
+            "deletions": 398,
+            "elapsed_seconds": 61.45586445799563,
+            "generation_seconds": 60.69933316693641,
+            "insertion_rate": 0.007792255191795321,
+            "insertions": 427,
+            "n_recordings": 2703,
+            "n_segments": 2712,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.043979707288587175,
+            "substitutions": 2410,
+            "total_errors": 3235,
+            "total_words": 54798,
+            "wer": 0.05903500127741888
+          },
+          "dev-other": {
+            "deletion_rate": 0.012090513895357863,
+            "deletions": 623,
+            "elapsed_seconds": 61.07955541706178,
+            "generation_seconds": 60.38697954209056,
+            "insertion_rate": 0.0203772706101537,
+            "insertions": 1050,
+            "n_recordings": 2864,
+            "n_segments": 2871,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.10072193758733115,
+            "substitutions": 5190,
+            "total_errors": 6863,
+            "total_words": 51528,
+            "wer": 0.13318972209284272
+          }
+        }
+      },
+      "name": "H3",
+      "protocol": {
+        "augmentation": false,
+        "hardware": {
+          "architecture": "arm64",
+          "backend": "mps",
+          "logical_cpu_count": 18,
+          "machine_model": "Mac17,8",
+          "physical_memory_bytes": 51539607552,
+          "processor": "Apple M5 Pro",
+          "system": "Darwin"
+        },
+        "precision": "fp32",
+        "training": {
+          "gradient_accumulation": 2,
+          "micro_batch_size": 8,
+          "optimizer_steps": 200,
+          "warmup_steps": 20,
+          "weight_decay": 0.01
+        },
+        "training_data": {
+          "configuration": {
+            "decoder_start_token_id": 50257,
+            "eos_token_id": 50256,
+            "features": {
+              "chunk_samples": 480000,
+              "hop_length": 160,
+              "mel_bins": 80,
+              "n_fft": 400,
+              "sample_rate": 16000,
+              "version": 1,
+              "waveform_normalization": false
+            },
+            "lowercase": true,
+            "max_target_positions": 448,
+            "prefix_tokens": [
+              50257,
+              50362
+            ],
+            "tokenizer_revision": "openai/whisper-tiny.en@87c7102498dcde7456f24cfd30239ca606ed9063"
+          },
+          "fingerprint": "4ca648d6bd44b03dfaad9fc4eae951d2a05fc5e29ef1ea25d572daef2034a7ad",
+          "manifest_sha256": {
+            "E1": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+            "E2": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+            "E3": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+          }
+        }
+      }
+    },
+    {
+      "clip": 5.0,
+      "clipped_pct": 72.5,
+      "last_loss": 0.39721498154103757,
+      "lr": 1e-06,
+      "metrics": {
+        "100": {
+          "combined": {
+            "deletion_rate": 0.009640163271448187,
+            "deletions": 1025,
+            "elapsed_seconds": 118.01954524999019,
+            "generation_seconds": 116.62217058299575,
+            "insertion_rate": 0.013759569625491413,
+            "insertions": 1463,
+            "n_recordings": 5567,
+            "n_segments": 5583,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.07185448526230649,
+            "substitutions": 7640,
+            "total_errors": 10128,
+            "total_words": 106326,
+            "wer": 0.09525421815924609
+          },
+          "dev-clean": {
+            "deletion_rate": 0.0073725318442278915,
+            "deletions": 404,
+            "elapsed_seconds": 59.405426374985836,
+            "generation_seconds": 58.66771162499208,
+            "insertion_rate": 0.00788349939778824,
+            "insertions": 432,
+            "n_recordings": 2703,
+            "n_segments": 2712,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.04438118179495602,
+            "substitutions": 2432,
+            "total_errors": 3268,
+            "total_words": 54798,
+            "wer": 0.05963721303697215
+          },
+          "dev-other": {
+            "deletion_rate": 0.012051700046576618,
+            "deletions": 621,
+            "elapsed_seconds": 58.61411887500435,
+            "generation_seconds": 57.95445895800367,
+            "insertion_rate": 0.020008539046731874,
+            "insertions": 1031,
+            "n_recordings": 2864,
+            "n_segments": 2871,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.10107126222636237,
+            "substitutions": 5208,
+            "total_errors": 6860,
+            "total_words": 51528,
+            "wer": 0.13313150131967086
+          }
+        },
+        "200": {
+          "combined": {
+            "deletion_rate": 0.009489682674040215,
+            "deletions": 1009,
+            "elapsed_seconds": 119.01680187485181,
+            "generation_seconds": 117.6440018749563,
+            "insertion_rate": 0.013533848729379456,
+            "insertions": 1439,
+            "n_recordings": 5567,
+            "n_segments": 5583,
+            "n_truncated_recordings": 1,
+            "n_truncated_segments": 1,
+            "recording_truncation_rate": 0.00017962996227770793,
+            "segment_truncation_rate": 0.00017911517105498835,
+            "substitution_rate": 0.07170400466489851,
+            "substitutions": 7624,
+            "total_errors": 10072,
+            "total_words": 106326,
+            "wer": 0.09472753606831819
+          },
+          "dev-clean": {
+            "deletion_rate": 0.0065695828314902005,
+            "deletions": 360,
+            "elapsed_seconds": 59.90508187492378,
+            "generation_seconds": 59.18876199994702,
+            "insertion_rate": 0.0073725318442278915,
+            "insertions": 404,
+            "n_recordings": 2703,
+            "n_segments": 2712,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.04390671192379284,
+            "substitutions": 2406,
+            "total_errors": 3170,
+            "total_words": 54798,
+            "wer": 0.05784882659951093
+          },
+          "dev-other": {
+            "deletion_rate": 0.01259509392951405,
+            "deletions": 649,
+            "elapsed_seconds": 59.11171999992803,
+            "generation_seconds": 58.45523987500928,
+            "insertion_rate": 0.020086166744294365,
+            "insertions": 1035,
+            "n_recordings": 2864,
+            "n_segments": 2871,
+            "n_truncated_recordings": 1,
+            "n_truncated_segments": 1,
+            "recording_truncation_rate": 0.00034916201117318437,
+            "segment_truncation_rate": 0.00034831069313827936,
+            "substitution_rate": 0.10126533147026859,
+            "substitutions": 5218,
+            "total_errors": 6902,
+            "total_words": 51528,
+            "wer": 0.133946592144077
+          }
+        }
+      },
+      "name": "H4",
+      "protocol": {
+        "augmentation": false,
+        "hardware": {
+          "architecture": "arm64",
+          "backend": "mps",
+          "logical_cpu_count": 18,
+          "machine_model": "Mac17,8",
+          "physical_memory_bytes": 51539607552,
+          "processor": "Apple M5 Pro",
+          "system": "Darwin"
+        },
+        "precision": "fp32",
+        "training": {
+          "gradient_accumulation": 2,
+          "micro_batch_size": 8,
+          "optimizer_steps": 200,
+          "warmup_steps": 20,
+          "weight_decay": 0.01
+        },
+        "training_data": {
+          "configuration": {
+            "decoder_start_token_id": 50257,
+            "eos_token_id": 50256,
+            "features": {
+              "chunk_samples": 480000,
+              "hop_length": 160,
+              "mel_bins": 80,
+              "n_fft": 400,
+              "sample_rate": 16000,
+              "version": 1,
+              "waveform_normalization": false
+            },
+            "lowercase": true,
+            "max_target_positions": 448,
+            "prefix_tokens": [
+              50257,
+              50362
+            ],
+            "tokenizer_revision": "openai/whisper-tiny.en@87c7102498dcde7456f24cfd30239ca606ed9063"
+          },
+          "fingerprint": "4ca648d6bd44b03dfaad9fc4eae951d2a05fc5e29ef1ea25d572daef2034a7ad",
+          "manifest_sha256": {
+            "E1": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+            "E2": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+            "E3": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+          }
+        }
+      }
+    },
+    {
+      "clip": 10.0,
+      "clipped_pct": 8.5,
+      "last_loss": 0.4192315798252821,
+      "lr": 1e-06,
+      "metrics": {
+        "100": {
+          "combined": {
+            "deletion_rate": 0.009875289204898144,
+            "deletions": 1050,
+            "elapsed_seconds": 117.95494983298704,
+            "generation_seconds": 116.55380549991969,
+            "insertion_rate": 0.013900645185561387,
+            "insertions": 1478,
+            "n_recordings": 5567,
+            "n_segments": 5583,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.07157233414216654,
+            "substitutions": 7610,
+            "total_errors": 10138,
+            "total_words": 106326,
+            "wer": 0.09534826853262607
+          },
+          "dev-clean": {
+            "deletion_rate": 0.008011241286178328,
+            "deletions": 439,
+            "elapsed_seconds": 58.730452083051205,
+            "generation_seconds": 57.97711458301637,
+            "insertion_rate": 0.007828752874192489,
+            "insertions": 429,
+            "n_recordings": 2703,
+            "n_segments": 2712,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.04405270265338151,
+            "substitutions": 2414,
+            "total_errors": 3282,
+            "total_words": 54798,
+            "wer": 0.059892696813752325
+          },
+          "dev-other": {
+            "deletion_rate": 0.011857630802670393,
+            "deletions": 611,
+            "elapsed_seconds": 59.224497749935836,
+            "generation_seconds": 58.57669091690332,
+            "insertion_rate": 0.02035786368576308,
+            "insertions": 1049,
+            "n_recordings": 2864,
+            "n_segments": 2871,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.1008383791336749,
+            "substitutions": 5196,
+            "total_errors": 6856,
+            "total_words": 51528,
+            "wer": 0.13305387362210838
+          }
+        },
+        "200": {
+          "combined": {
+            "deletion_rate": 0.009329797039294246,
+            "deletions": 992,
+            "elapsed_seconds": 121.06533475010656,
+            "generation_seconds": 119.67443795897998,
+            "insertion_rate": 0.013863025036209394,
+            "insertions": 1474,
+            "n_recordings": 5567,
+            "n_segments": 5583,
+            "n_truncated_recordings": 1,
+            "n_truncated_segments": 1,
+            "recording_truncation_rate": 0.00017962996227770793,
+            "segment_truncation_rate": 0.00017911517105498835,
+            "substitution_rate": 0.07176043488892651,
+            "substitutions": 7630,
+            "total_errors": 10096,
+            "total_words": 106326,
+            "wer": 0.09495325696443015
+          },
+          "dev-clean": {
+            "deletion_rate": 0.00666082703748312,
+            "deletions": 365,
+            "elapsed_seconds": 60.15831641701516,
+            "generation_seconds": 59.42754808394238,
+            "insertion_rate": 0.007591517938610898,
+            "insertions": 416,
+            "n_recordings": 2703,
+            "n_segments": 2712,
+            "n_truncated_recordings": 0,
+            "n_truncated_segments": 0,
+            "recording_truncation_rate": 0.0,
+            "segment_truncation_rate": 0.0,
+            "substitution_rate": 0.044070951494580096,
+            "substitutions": 2415,
+            "total_errors": 3196,
+            "total_words": 54798,
+            "wer": 0.058323296470674114
+          },
+          "dev-other": {
+            "deletion_rate": 0.012168141592920354,
+            "deletions": 627,
+            "elapsed_seconds": 60.9070183330914,
+            "generation_seconds": 60.246889875037596,
+            "insertion_rate": 0.020532526005278683,
+            "insertions": 1058,
+            "n_recordings": 2864,
+            "n_segments": 2871,
+            "n_truncated_recordings": 1,
+            "n_truncated_segments": 1,
+            "recording_truncation_rate": 0.00034916201117318437,
+            "segment_truncation_rate": 0.00034831069313827936,
+            "substitution_rate": 0.10120711069709673,
+            "substitutions": 5215,
+            "total_errors": 6900,
+            "total_words": 51528,
+            "wer": 0.13390777829529577
+          }
+        }
+      },
+      "name": "H5",
+      "protocol": {
+        "augmentation": false,
+        "hardware": {
+          "architecture": "arm64",
+          "backend": "mps",
+          "logical_cpu_count": 18,
+          "machine_model": "Mac17,8",
+          "physical_memory_bytes": 51539607552,
+          "processor": "Apple M5 Pro",
+          "system": "Darwin"
+        },
+        "precision": "fp32",
+        "training": {
+          "gradient_accumulation": 2,
+          "micro_batch_size": 8,
+          "optimizer_steps": 200,
+          "warmup_steps": 20,
+          "weight_decay": 0.01
+        },
+        "training_data": {
+          "configuration": {
+            "decoder_start_token_id": 50257,
+            "eos_token_id": 50256,
+            "features": {
+              "chunk_samples": 480000,
+              "hop_length": 160,
+              "mel_bins": 80,
+              "n_fft": 400,
+              "sample_rate": 16000,
+              "version": 1,
+              "waveform_normalization": false
+            },
+            "lowercase": true,
+            "max_target_positions": 448,
+            "prefix_tokens": [
+              50257,
+              50362
+            ],
+            "tokenizer_revision": "openai/whisper-tiny.en@87c7102498dcde7456f24cfd30239ca606ed9063"
+          },
+          "fingerprint": "4ca648d6bd44b03dfaad9fc4eae951d2a05fc5e29ef1ea25d572daef2034a7ad",
+          "manifest_sha256": {
+            "E1": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+            "E2": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+            "E3": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+          }
+        }
+      }
+    }
+  ]
+}
