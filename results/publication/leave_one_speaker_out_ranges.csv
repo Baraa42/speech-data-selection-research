@@ -1,0 +1,4 @@
+comparison,max_excluded_split,max_pp,mean_pp,min_excluded_split,min_pp,split
+E1 - E2,test-other,0.1679228959356914,0.14886830550335306,test-other,0.0991788248425417,combined
+E1 - E3,test-other,0.2001666459157386,0.1778253837196383,test-other,0.1176751973212151,combined
+E2 - E3,test-other,0.038040073139233084,0.028957078216285254,test-other,0.018496372478673404,combined

@@ -44,6 +44,15 @@ artifacts/
 wandb/
 runs/
 
+# Local LaTeX build intermediates
+/docs/research_report.aux
+/docs/research_report.fdb_latexmk
+/docs/research_report.fls
+/docs/research_report.log
+/docs/research_report.out
+/docs/research_report.synctex.gz
+/docs/research_report.xdv
+
 # Local credentials and configuration
 .env
 .env.*

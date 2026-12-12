@@ -1,0 +1,199 @@
+{
+  "candidate_manifest_sha256": "d6469d2f1c96bbd621b5ad5c70cba650e2146eb5d80f7f1ed8ac30a24c0d3b91",
+  "configuration_fingerprint": "7c60740f8c49d5efc69e5108658f4db01b467303dedb8d476af3ffd7117155f0",
+  "dataset": {
+    "candidate": "clean/train.100",
+    "development": {
+      "dev-clean": "clean/validation",
+      "dev-other": "other/validation"
+    },
+    "heldout": {
+      "test-clean": "clean/test",
+      "test-other": "other/test"
+    },
+    "id": "openslr/librispeech_asr",
+    "revision": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1"
+  },
+  "development_campaign": {
+    "config_fingerprint": "7c60740f8c49d5efc69e5108658f4db01b467303dedb8d476af3ffd7117155f0",
+    "development": {
+      "dev-clean": "06651d43673c1246ce72a9a6d3ecd7481ee788675922bcf06ecf0759d36f45e4",
+      "dev-other": "796c5dd67d3274b2d1f6f80b8a559cbebae2d6a4c1ace4d3280297b145613403"
+    },
+    "git_commit": "08630e716dd71c6544f060cc3b5a7970e957fd46",
+    "hardware": {
+      "architecture": "arm64",
+      "backend": "mps",
+      "logical_cpu_count": 18,
+      "machine_model": "Mac17,8",
+      "physical_memory_bytes": 51539607552,
+      "processor": "Apple M5 Pro",
+      "system": "Darwin"
+    },
+    "manifest_sha256": {
+      "E1": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+      "E2": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+      "E3": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+    },
+    "source_tree_sha256": "0f0f39a1dcbb8bc2d2f8d17d8b7034c44f681c1c80957359dca120f5a4812d6b",
+    "uv_lock_sha256": "a3ce547ebc73eb4276ccf986c7961552ca9d6b2a82a0bfda141937c7078ed1b4",
+    "versions": {
+      "python": "3.12.15",
+      "torch": "2.15.0",
+      "transformers": "5.24.1"
+    }
+  },
+  "heldout_campaign": {
+    "datasets": {
+      "test-clean": {
+        "fingerprint": "b489c6e10b6ff146e7fc504b461fc39bc468b53c81423762bfa3a8bd55961785",
+        "n_recordings": 2620,
+        "n_segments": 2629,
+        "recordings_sha256": "19994a16dc9d767096243313d00503336842c83fa36d991acc2935de9a072881"
+      },
+      "test-other": {
+        "fingerprint": "32c1c4634464fe02fed22dfe56198062a6714c73f379bf5c85d0652d8828cb34",
+        "n_recordings": 2939,
+        "n_segments": 2946,
+        "recordings_sha256": "df2cf3e92e0a34cfdfd6b12e9670940920eb558327a142af0d63a5cf13b20bfe"
+      }
+    },
+    "development": {
+      "config_fingerprint": "7c60740f8c49d5efc69e5108658f4db01b467303dedb8d476af3ffd7117155f0",
+      "development": {
+        "dev-clean": "06651d43673c1246ce72a9a6d3ecd7481ee788675922bcf06ecf0759d36f45e4",
+        "dev-other": "796c5dd67d3274b2d1f6f80b8a559cbebae2d6a4c1ace4d3280297b145613403"
+      },
+      "git_commit": "08630e716dd71c6544f060cc3b5a7970e957fd46",
+      "hardware": {
+        "architecture": "arm64",
+        "backend": "mps",
+        "logical_cpu_count": 18,
+        "machine_model": "Mac17,8",
+        "physical_memory_bytes": 51539607552,
+        "processor": "Apple M5 Pro",
+        "system": "Darwin"
+      },
+      "manifest_sha256": {
+        "E1": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+        "E2": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+        "E3": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+      },
+      "source_tree_sha256": "0f0f39a1dcbb8bc2d2f8d17d8b7034c44f681c1c80957359dca120f5a4812d6b",
+      "uv_lock_sha256": "a3ce547ebc73eb4276ccf986c7961552ca9d6b2a82a0bfda141937c7078ed1b4",
+      "versions": {
+        "python": "3.12.15",
+        "torch": "2.15.0",
+        "transformers": "5.24.1"
+      }
+    },
+    "evaluation_runtime": {
+      "config_fingerprint": "7c60740f8c49d5efc69e5108658f4db01b467303dedb8d476af3ffd7117155f0",
+      "development": {
+        "dev-clean": "06651d43673c1246ce72a9a6d3ecd7481ee788675922bcf06ecf0759d36f45e4",
+        "dev-other": "796c5dd67d3274b2d1f6f80b8a559cbebae2d6a4c1ace4d3280297b145613403"
+      },
+      "git_commit": "c8e75e69702579ee48863b5609c1cb039801d87d",
+      "hardware": {
+        "architecture": "arm64",
+        "backend": "mps",
+        "logical_cpu_count": 18,
+        "machine_model": "Mac17,8",
+        "physical_memory_bytes": 51539607552,
+        "processor": "Apple M5 Pro",
+        "system": "Darwin"
+      },
+      "manifest_sha256": {
+        "E1": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+        "E2": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+        "E3": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+      },
+      "source_tree_sha256": "666bae7bbcf02f0789cad02810183a730f3c893b485a5bef56dd05cbb00ac929",
+      "uv_lock_sha256": "a3ce547ebc73eb4276ccf986c7961552ca9d6b2a82a0bfda141937c7078ed1b4",
+      "versions": {
+        "python": "3.12.15",
+        "torch": "2.15.0",
+        "transformers": "5.24.1"
+      }
+    },
+    "models": {
+      "E0/seed-42": {
+        "checkpoint_step": 0,
+        "run_fingerprint": "7b42add32825d411b5c48eeaa6388029d3fa4fd6dbb4ab376d9cf6f270367e3b"
+      },
+      "E1/seed-42": {
+        "checkpoint_sha256": "72647278699eaec75cb5c8f75499139d764ce66dae635b12c28f7b4f78f7eee4",
+        "checkpoint_step": 200,
+        "run_fingerprint": "dbf8d65b9cf52d19930c098757190a55be949a70e3e2692a7bba48dd63f47d82"
+      },
+      "E1/seed-43": {
+        "checkpoint_sha256": "0aed4b29e201e2360cf80fd5a42832239a1b6a9f6878e2c5c4a592cb6d798c80",
+        "checkpoint_step": 200,
+        "run_fingerprint": "84352b191822b8835c287bb1d0f27b6a89a312db78820d7a435753671a83be23"
+      },
+      "E1/seed-44": {
+        "checkpoint_sha256": "4e246db30a44df6025bc3929e0c51145b7baf617ffd47aa9143e4ccb70543c25",
+        "checkpoint_step": 200,
+        "run_fingerprint": "e74499c3a810dfdf5d66c5ab762b39c6aebbb5b07c5009523349630f304d7661"
+      },
+      "E2/seed-42": {
+        "checkpoint_sha256": "8908ec487f9f593c6d125bc2dab3821d58243ea610a098ef3243daab37b84e9e",
+        "checkpoint_step": 200,
+        "run_fingerprint": "6bea97dbf06d3e5f0e493e76d0ffc4e5333f3ebb8ab980ecfad7e41d8d2c87b4"
+      },
+      "E2/seed-43": {
+        "checkpoint_sha256": "ec21e436cd2e83cac399cecdef4ba282729af96443742f1209b11775b9df9ab0",
+        "checkpoint_step": 200,
+        "run_fingerprint": "95a7f174b85bb04522ca02bed313e6c9434158d7e3086bd9ca066840be4d712c"
+      },
+      "E2/seed-44": {
+        "checkpoint_sha256": "6d7d5c5221864f2b7ae216c7809548bd479318a0d2d8bcc063c40e4835665775",
+        "checkpoint_step": 200,
+        "run_fingerprint": "bfef88ec68e6db4a1143a113d18fc5230abb6e3a2825e63f15b605977bc3c02d"
+      },
+      "E3/seed-42": {
+        "checkpoint_sha256": "a08fab10640b264ce65f43a2e758c8e295000f015d2a3b1b491a5fe97d17acdc",
+        "checkpoint_step": 200,
+        "run_fingerprint": "b256379c5475e03986432d21d632ea3f07abc8eddeba46dfec9d5512d8e89bcd"
+      },
+      "E3/seed-43": {
+        "checkpoint_sha256": "c3e8f1fbff8b1a2e48ec499f634c36eea97796c3cfa44f3c2d6fd2446c48765c",
+        "checkpoint_step": 200,
+        "run_fingerprint": "bc0f15cd8e2aa512ede96c1555f63febe569b92138ec51e8fb9bafa35733277c"
+      },
+      "E3/seed-44": {
+        "checkpoint_sha256": "ac78a0bdc5f8d77d6bf4894d5817d2c08e0a0bd0034426547626367442af3f11",
+        "checkpoint_step": 200,
+        "run_fingerprint": "8ce81430e9d7164a00fd16e70efcf7cc0f0182905f64ebd23ca86db27180b652"
+      }
+    }
+  },
+  "model": {
+    "id": "openai/whisper-tiny.en",
+    "revision": "87c7102498dcde7456f24cfd30239ca606ed9063"
+  },
+  "original_input_sha256": {
+    "campaign_provenance": "48a70897d9ce04b9b5abdd4e5071bd41fb6a656fdb6b01b3c8ad62d63e64769a",
+    "candidate_quality_report": "aab55486c8fc0d2afdb98098951f5520a97478fe676ee19212b360231d780619",
+    "candidate_report": "73479602021422dd33b9a5da2cab72bdfc10f90ebcf68235bdcc8c0e68a62eef",
+    "development_summary": "1e6987c9706aee14cc56e572700330aab34c399beb6cf8a2431d454d60e21a45",
+    "frozen_configuration": "181bbe32f2e1fe5086dd027a4b66581127631ea094afa4034dcc9385a0f7ed6e",
+    "heldout_provenance": "53c4071da8c9ec89f20e2a8cdb98be3b69fe6e130049c28e3d8acbc62afd5f91",
+    "heldout_summary": "363ff7ae202de261401f2ce2045cdf9b4e8d56a91db53604feb3763db950773c",
+    "selection_report": "99d3285f84037e981b2b53a1fd113a8fd3a567a99fe638d1a4c0bd4b60cbdff0",
+    "statistical_summary": "3b05afecfe1d103c39f7e3a8426ffe977f3349d4b32bc0a5ac3721cebfb6d7c7"
+  },
+  "quality_manifest_sha256": "e0fc484d6fae263a154f64d9d59450132a7efa44f20707300fc08e8056258851",
+  "schema_version": 1,
+  "selection_manifest_sha256": {
+    "E1": "2e4cd51fe36b164c0a8482ef10db2c5084564db60195a8e9f06b0cdb8b7c6118",
+    "E2": "261731393a4d04f4ce9b08e3854a79e401603f204477b9b1d3d8b0537b17189b",
+    "E3": "6a2c43e1ef80b7482d0ff5c57fffb5cf39df133f36dba4ff02f248e43d6daf4f"
+  },
+  "selection_seed": 42,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ]
+}

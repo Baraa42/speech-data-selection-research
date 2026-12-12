@@ -1,0 +1,4 @@
+# Preserve byte-level release checksums across checkout platforms.
+results/publication/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+results/publication/*.json -text
+results/historical_source/overlay/** -text
