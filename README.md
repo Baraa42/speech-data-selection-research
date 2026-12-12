@@ -223,3 +223,7 @@ uv run --locked python -m speech_selection.heldout_campaign
 The launcher validates all ten development completions and the nine final step-200 checkpoints before preparing the two shared held-out feature caches. It uses the frozen MPS FP32 and greedy decoding settings. Repeat the command to restart. It validates existing held-out results against the cached recording index and remembers their hashes. A changed or missing verified result stops the campaign for review. Use `--offline` when both held-out caches and the pinned model are already available.
 
 Each run retains its own `heldout.json` with recording-level predictions, speakers and edit counts. The campaign writes `heldout_provenance.json`, `heldout_progress.json`, and `heldout_summary.json` under `runs/controlled-campaign/`. The summary pools word counts across splits, reports relative WER improvement against E0, and gives training-arm differences by matching training seed in percentage points.
+
+### Held-out statistical analysis
+
+Run `uv run --locked python -m speech_selection.statistical_analysis` after the ten held-out evaluations are complete. This uses the saved recording-level predictions to generate `statistical_summary.json` and publication CSVs under `runs/controlled-campaign/statistical_analysis/`. The method pairs speakers across models, averages error counts over training seeds before resampling, and stratifies the combined bootstrap by test split. See the [statistical analysis design and reproduced results](docs/statistical_analysis.md).
