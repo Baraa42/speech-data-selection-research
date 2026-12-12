@@ -211,3 +211,15 @@ uv run --locked python -m speech_selection.campaign
 ```
 
 Repeat the command to resume. The launcher uses prepared caches, recomputes E0, and validates existing results before skipping them. Run `uv run --locked python -m speech_selection.campaign_analysis` to produce the development summary and completeness report with step 200 as the primary checkpoint.
+
+### Final held-out campaign
+
+After the controlled development campaign has completed and model selection is frozen, launch held-out evaluation from the repository root.
+
+```sh
+uv run --locked python -m speech_selection.heldout_campaign
+```
+
+The launcher validates all ten development completions and the nine final step-200 checkpoints before preparing the two shared held-out feature caches. It uses the frozen MPS FP32 and greedy decoding settings. Repeat the command to restart. It validates existing held-out results against the cached recording index and remembers their hashes. A changed or missing verified result stops the campaign for review. Use `--offline` when both held-out caches and the pinned model are already available.
+
+Each run retains its own `heldout.json` with recording-level predictions, speakers and edit counts. The campaign writes `heldout_provenance.json`, `heldout_progress.json`, and `heldout_summary.json` under `runs/controlled-campaign/`. The summary pools word counts across splits, reports relative WER improvement against E0, and gives training-arm differences by matching training seed in percentage points.

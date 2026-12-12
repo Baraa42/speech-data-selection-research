@@ -54,10 +54,15 @@ def _rates(counts: dict[str, int]) -> dict:
 
 def development_metrics(report: dict) -> dict:
     """Compute rates from integer counts, including pooled counts across splits."""
-    if set(report) != set(DEV_SPLITS):
-        raise ValueError("Expected exactly the two development splits")
+    return split_metrics(report, DEV_SPLITS)
+
+
+def split_metrics(report: dict, splits: tuple[str, ...]) -> dict:
+    """Pool integer counts across the requested splits before computing rates."""
+    if set(report) != set(splits):
+        raise ValueError(f"Expected exactly the splits {', '.join(splits)}")
     out = {}
-    for split in DEV_SPLITS:
+    for split in splits:
         row = report[split]
         counts = {key: row[key] for key in COUNTS}
         if any(type(value) is not int or value < 0 for value in counts.values()):
@@ -68,9 +73,9 @@ def development_metrics(report: dict) -> dict:
             "generation_seconds": row["generation_seconds"],
         }
     out["combined"] = {
-        **_rates({key: sum(out[split][key] for split in DEV_SPLITS) for key in COUNTS}),
+        **_rates({key: sum(out[split][key] for split in splits) for key in COUNTS}),
         **{
-            key: sum(out[split][key] for split in DEV_SPLITS)
+            key: sum(out[split][key] for split in splits)
             for key in ("elapsed_seconds", "generation_seconds")
         },
     }
