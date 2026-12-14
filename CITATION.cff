@@ -1,0 +1,35 @@
+cff-version: "1.2.0"
+message: "If you use this project, please cite the Zenodo preprint below."
+type: software
+title: "Speech Data Selection Research"
+authors:
+  - given-names: Elbaraa
+    family-names: Elalami
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0006-9161-5837"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: MIT
+repository-code: "https://github.com/Baraa42/speech-data-selection-research"
+url: "https://github.com/Baraa42/speech-data-selection-research/releases/tag/v1.0.0"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Quality–Diversity Trade-offs in Low-Resource Speech Data Selection: A Controlled Study of Whisper Fine-Tuning"
+  authors:
+    - given-names: Elbaraa
+      family-names: Elalami
+      affiliation: "Independent Researcher"
+      orcid: "https://orcid.org/0009-0006-9161-5837"
+  version: "1.0.0"
+  year: 2026
+  date-published: "2026-12-12"
+  publisher:
+    name: Zenodo
+  license: CC-BY-4.0
+  doi: "10.5281/zenodo.25180483"
+  url: "https://doi.org/10.5281/zenodo.25180483"
+  identifiers:
+    - type: doi
+      value: "10.5281/zenodo.25180482"
+      description: "Zenodo concept DOI for all versions of the preprint"

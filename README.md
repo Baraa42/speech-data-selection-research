@@ -1,8 +1,10 @@
 # Quality–Diversity Trade-offs in Low-Resource Speech Data Selection
 
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25180483.svg)](https://doi.org/10.5281/zenodo.25180483)
+
 **A controlled study of Whisper fine-tuning**
 
-Elbaraa Elalami · Independent Researcher · December 2026
+[Elbaraa Elalami (ORCID)](https://orcid.org/0009-0006-9161-5837) · Independent Researcher · December 12, 2026
 
 [Research report (PDF)](docs/research_report.pdf) · [Markdown](docs/research_report.md) · [Publication tables](docs/figures/final/tables.md) · [Downloadable results and provenance](results/README.md)
 
@@ -106,6 +108,29 @@ The [historical source archive](results/historical_source/README.md) reconstruct
 
 The reference campaign ran in FP32 on an Apple M5 Pro using PyTorch MPS with 48 GiB of unified memory. The recorded development training and evaluation accounted for about 92 minutes. Held-out evaluation accounted for about 20 minutes. These times exclude parts of setup and depend on hardware and cache availability. The saved controlled checkpoints occupy about 9.5 GB. The local dataset directory, including features, occupied about 19 GiB. Allow roughly 35 GiB of free space for the full pipeline and transient writes, with more space for retained exploratory runs. CPU or CUDA runs with different settings represent a separate replication from the frozen MPS campaign.
 
+## Citation
+
+Cite the [version 1.0.0 preprint](https://doi.org/10.5281/zenodo.25180483) for the results reported here. The [concept DOI](https://doi.org/10.5281/zenodo.25180482) identifies the paper across versions. Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
+
+**APA**
+
+Elalami, E. (2026). *Quality–diversity trade-offs in low-resource speech data selection: A controlled study of Whisper fine-tuning* [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25180483](https://doi.org/10.5281/zenodo.25180483)
+
+**BibTeX**
+
+```bibtex
+@misc{elalami2026qualitydiversity,
+  author    = {Elalami, Elbaraa},
+  title     = {Quality--Diversity Trade-offs in Low-Resource Speech Data Selection: A Controlled Study of {Whisper} Fine-Tuning},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  note      = {Preprint, version 1.0.0},
+  doi       = {10.5281/zenodo.25180483},
+  url       = {https://doi.org/10.5281/zenodo.25180483}
+}
+```
+
 ## License
 
-Original project code is released under the [MIT license](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for LibriSpeech, Whisper and dependency terms.
+The [Zenodo preprint](https://doi.org/10.5281/zenodo.25180483) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original project code is released under the [MIT license](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for LibriSpeech, Whisper and dependency terms.
