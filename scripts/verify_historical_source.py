@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "results" / "historical_source"
 PROVENANCE = ROOT / "results" / "publication" / "provenance.json"
+COMMIT_MAP = Path(__file__).with_name("historical_commits.json")
 
 
 def git(*args: str) -> bytes:
@@ -24,13 +25,15 @@ def verify() -> None:
             raise ValueError(f"Archived overlay checksum differs for {source_path}")
         overlays[source_path] = expected
 
+    commit_map = json.loads(COMMIT_MAP.read_bytes())
     provenance = json.loads(PROVENANCE.read_bytes())
     phases = {
         "development": provenance["development_campaign"],
         "heldout": provenance["heldout_campaign"]["evaluation_runtime"],
     }
     for phase, metadata in phases.items():
-        commit = metadata["git_commit"]
+        recorded = metadata["git_commit"]
+        commit = commit_map.get(recorded, recorded)
         paths = git(
             "ls-tree", "-r", "--name-only", "-z", commit, "src/speech_selection"
         )
@@ -60,7 +63,9 @@ def verify() -> None:
             != metadata["uv_lock_sha256"]
         ):
             raise ValueError(f"Historical lockfile checksum differs for {phase}")
-        print(f"{phase}: {commit}  source tree SHA-256 {source_digest}")
+        print(f"{phase}: recorded {recorded}, verified {commit}")
+        print(f"  source tree SHA-256 {source_digest}")
+        print(f"  uv.lock SHA-256 {metadata['uv_lock_sha256']}")
 
 
 if __name__ == "__main__":
